@@ -1,0 +1,232 @@
+################ sbpipe test suite ################
+date      : Thu Dec 17 15:58:11 UTC 2026
+uname -r  : 7.0.14
+uname -m  : aarch64
+nproc     : 4
+module    : /mnt/host/driver/sbpipe.ko
+stress    : 60s, atomic: 10s, stream: 8 MiB
+kernel debug options:
+    CONFIG_KASAN=y
+    CONFIG_KASAN_GENERIC=y
+    CONFIG_SOFTLOCKUP_DETECTOR=y
+    CONFIG_DETECT_HUNG_TASK=y
+    CONFIG_PROVE_LOCKING=y
+    CONFIG_DEBUG_SPINLOCK=y
+    CONFIG_DEBUG_MUTEXES=y
+    CONFIG_DEBUG_ATOMIC_SLEEP=y
+    CONFIG_DEBUG_LIST=y
+
+==== TC01: nap module, tao /dev/sbpipe0 va /dev/sbpipe1 ====
+[TC01]   ok   : /dev/sbpipe0 la character device (510:0)
+[TC01]   ok   : /dev/sbpipe1 la character device (510:1)
+[TC01]   ok   : major dong 510 trong /proc/devices, minor 0 va 1
+        [   25.888627] sbpipe: registered 2 devices (major=510, minors=0..1, capacity=4096, fault=0)
+[TC01] => PASS
+
+==== TC02: lseek() tra ve ESPIPE (stream_open) ====
+[TC02]   ok   : lseek(SEEK_SET) = -1, errno=Illegal seek
+[TC02]   ok   : lseek(SEEK_CUR) = -1, errno=Illegal seek
+[TC02]   ok   : lseek(SEEK_END) = -1, errno=Illegal seek
+[TC02]   ok   : pread() = -1, errno=Illegal seek
+[TC02] PASS
+[TC02] => PASS
+
+==== TC03: read() co du lieu: FIFO, toi da so byte yeu cau ====
+[TC03]   ok   : write("ABCDEFGHIJ") = 10
+[TC03]   ok   : read(4) = 4 "ABCD" (mong doi 4 "ABCD")
+[TC03]   ok   : read(100) = 6 "EFGHIJ" (mong doi 6 "EFGHIJ")
+[TC03]   ok   : read() lan 3 = -1 errno=Resource temporarily unavailable: du lieu da bi xoa khoi buffer
+[TC03] PASS
+[TC03] => PASS
+
+==== TC04: read() rong, con writer: ngu den khi co du lieu ====
+[TC04]   ok   : sau 500 ms reader van dang ngu (done=0)
+[TC04]   ok   : writer ghi 2 byte = 2
+[TC04]   ok   : reader duoc danh thuc trong 2 s
+[TC04]   ok   : read() tra ve 2 "hi", da ngu 609 ms
+[TC04]   ok   : thoi gian ngu >= 400 ms
+[TC04] PASS
+[TC04] => PASS
+
+==== TC05: read() rong, khong con writer: tra ve 0 ====
+[TC05]   ok   : (a) khong co writer: read() = 0 sau 0 ms
+[TC05]   ok   : (b) reader ngu khi writer con mo
+[TC05]   ok   : (b) reader thuc day khi writer dong
+[TC05]   ok   : (b) read() = 0 (mong doi 0)
+[TC05]   ok   : (c) du lieu con lai van doc duoc: read() = 2
+[TC05]   ok   : (c) sau khi doc het: read() = 0 (EOF)
+[TC05] PASS
+[TC05] => PASS
+
+==== TC06: write() con cho: ghi nhieu nhat co the ====
+[TC06]   ok   : write(3996) = 3996
+[TC06]   ok   : write(200) khi con 100 byte trong = 100 (mong doi 100)
+[TC06]   ok   : buffer day: write(1) = -1 errno=Resource temporarily unavailable
+[TC06]   ok   : doc lai 4096 byte, noi dung khop dung thu tu
+[TC06] PASS
+[TC06] => PASS
+
+==== TC07: write() buffer day: ngu den khi co cho ====
+[TC07] da ghi day buffer: 4096 byte
+[TC07]   ok   : (a) writer 10 byte dang ngu khi buffer day
+[TC07]   ok   : (a) reader doc 10 byte = 10
+[TC07]   ok   : (a) writer duoc danh thuc
+[TC07]   ok   : (a) write() tra ve 10 sau 508 ms
+[TC07]   ok   : (b) writer 1000 byte dang ngu khi buffer day
+[TC07]   ok   : (b) reader doc 100 byte = 100
+[TC07]   ok   : (b) writer duoc danh thuc
+[TC07]   ok   : (b) write(1000) tra ve 100 (= so cho trong)
+[TC07] PASS
+[TC07] => PASS
+
+==== TC08: write() <= 64 byte khong xen ke (4 writer) ====
+[TC08]   ok   : writer 0: ghi 68382 khoi, reader nhan 68382 khoi nguyen ven
+[TC08]   ok   : writer 1: ghi 73677 khoi, reader nhan 73677 khoi nguyen ven
+[TC08]   ok   : writer 2: ghi 74916 khoi, reader nhan 74916 khoi nguyen ven
+[TC08]   ok   : writer 3: ghi 72333 khoi, reader nhan 72333 khoi nguyen ven
+[TC08]   ok   : so khoi bi tron lan / sai cau truc: 0
+[TC08]   ok   : khong con khoi do dang o cuoi luong (pos=0)
+[TC08]   ok   : tong: ghi 289308, doc 289308 khoi
+[TC08] PASS
+[TC08] => PASS
+
+==== TC09: O_NONBLOCK: tra ve EAGAIN ====
+[TC09]   ok   : buffer rong: read() = -1 errno=Resource temporarily unavailable
+[TC09]   ok   : ghi day buffer: 4096 byte (capacity=4096)
+[TC09]   ok   : buffer day: write(1) = -1 errno=Resource temporarily unavailable
+[TC09]   ok   : giai phong 10 byte: read(10) = 10
+[TC09]   ok   : con 10 byte trong: write(64) = -1 errno=Resource temporarily unavailable (khong ghi mot phan)
+[TC09]   ok   : write(10) vua du cho = 10
+[TC09]   ok   : tong so byte con lai = 4096 (mong doi 4096)
+[TC09] PASS
+[TC09] => PASS
+
+==== TC10: tin hieu khi dang ngu: ERESTARTSYS ====
+[TC10]   ok   : (a) read() bi ngat sau 304 ms: ret=-1 errno=Interrupted system call
+[TC10]   ok   : (b) write() bi ngat sau 308 ms: ret=-1 errno=Interrupted system call
+[TC10]   ok   : (c) sau tin hieu (SA_RESTART) read() duoc khoi dong lai, van dang cho
+[TC10]   ok   : (c) read() hoan tat sau khi co du lieu
+[TC10]   ok   : (c) read() = 2 "ok"
+[TC10] PASS
+[TC10] => PASS
+
+==== TC11: con tro user loi: EFAULT, buffer khong doi ====
+[TC11]   ok   : chuan bi: write("HELLO") = 5
+[TC11]   ok   : read() vao dia chi 0x8 = -1 errno=Bad address
+[TC11]   ok   : read() vao trang PROT_NONE = -1 errno=Bad address
+[TC11]   ok   : du lieu khong bi mat sau 2 lan EFAULT: read() = 5
+[TC11]   ok   : write() tu dia chi 0x8 = -1 errno=Bad address
+[TC11]   ok   : write(40) vat qua bien trang (20 byte hop le) = -1 errno=Bad address
+[TC11]   ok   : khong co byte nao duoc luu sau write() loi: read() = -1 errno=Resource temporarily unavailable
+[TC11]   ok   : chuan bi: write(40) = 40
+[TC11]   ok   : read(40) vat qua bien trang = -1 errno=Bad address
+[TC11]   ok   : 40 byte van con nguyen trong buffer: read() = 40
+[TC11] PASS
+[TC11] => PASS
+
+==== TC12: poll(): POLLIN/POLLOUT va danh thuc ====
+[TC12]   ok   : buffer rong: reader revents=0x0, khong co POLLIN
+[TC12]   ok   : buffer rong: writer revents=0x4, co POLLOUT
+[TC12]   ok   : co 1 byte: reader revents=0x1, co POLLIN
+[TC12]   ok   : buffer day: writer revents=0x0, khong co POLLOUT
+[TC12]   ok   : buffer day: reader revents=0x1, co POLLIN
+[TC12]   ok   : poll(POLLOUT) dang cho khi buffer day
+[TC12]   ok   : poll(POLLOUT) thuc day sau 372 ms, revents=0x4
+[TC12]   ok   : poll(POLLIN) dang cho khi buffer rong
+[TC12]   ok   : poll(POLLIN) thuc day sau 383 ms, revents=0x1
+[TC12]   info : rong va khong con writer: revents=0x10 (POLLHUP=0x10)
+[TC12] PASS
+[TC12] => PASS
+
+==== TC15: khong ngu khi giu lock ma ben danh thuc can ====
+[TC15]   ok   : (a) writer ghi xong trong 3 ms khi 4 reader dang ngu
+[TC15]   ok   : (a) ca 4 reader duoc danh thuc
+[TC15]   ok   : (b) reader doc 256 byte trong 1 ms khi 4 writer dang ngu
+[TC15]   ok   : (b) ca 4 writer duoc danh thuc va ghi xong
+[TC15] PASS
+[TC15] => PASS
+
+==== TC17: hai thiet bi khong dung chung trang thai ====
+[TC17]   ok   : ghi "abc" vao sbpipe0 = 3
+[TC17]   ok   : sbpipe1 van rong: read() = -1 errno=Resource temporarily unavailable
+[TC17]   ok   : sbpipe0 tra ve dung "abc" (3)
+[TC17]   ok   : sbpipe1 tra ve dung "XY" (2)
+[TC17] PASS
+[TC17] => PASS
+
+==== TC18: luong 8 MiB, kich thuoc ngau nhien, FIFO ====
+[TC18]   8388608 byte, 2225 lan doc ngan (short read)
+[TC18]   ok   : nhan du 8388608/8388608 byte roi EOF
+[TC18]   ok   : so byte sai noi dung/thu tu: 0
+[TC18] PASS
+[TC18] => PASS
+
+==== TC14: stress 4 writer + 4 reader, 60s ====
+[TC14] 4 writer + 4 reader, record 32 byte, thoi gian 60 s
+[TC14]   t= 10s  da doc 240692 record
+[TC14]   t= 20s  da doc 461896 record
+[TC14]   t= 30s  da doc 684815 record
+[TC14]   t= 40s  da doc 912603 record
+[TC14]   t= 50s  da doc 1125608 record
+[TC14]   t= 60s  da doc 1312243 record
+[TC14]   writer 0: 328144 record
+[TC14]   writer 1: 334131 record
+[TC14]   writer 2: 326604 record
+[TC14]   writer 3: 323387 record
+[TC14]   tong ghi 1312266 record (41992512 byte), tong doc 1312266 record
+[TC14]   ok   : loi kich thuoc / doc lech record: 0
+[TC14]   ok   : record hong (checksum/noi dung sai): 0
+[TC14]   ok   : record bi mat: 0
+[TC14]   ok   : record bi doc hai lan: 0
+[TC14]   ok   : record la (khong duoc ghi): 0
+[TC14]   ok   : vi pham thu tu FIFO trong mot reader: 0
+[TC14]   ok   : moi record duoc doc dung mot lan (1312266/1312266)
+[TC14] PASS
+[TC14] => PASS
+
+==== TC19: tham so module capacity ====
+[TC19]   ok   : /sys/module/sbpipe/parameters/capacity = 128
+[TC19]   ok   : ghi day buffer duoc 128 byte (mong doi 128)
+[TC19]   ok   : doc lai dung 128 byte
+[TC19] PASS
+[TC19]   ok   : insmod capacity=10 bi tu choi
+        [  120.140327] sbpipe: capacity=10 ngoai khoang [64, 1048576]
+        [  120.378382] sbpipe: capacity=10 ngoai khoang [64, 1048576]
+[TC19]   ok   : init that bai khong de lai node/major
+[TC19] => PASS
+
+==== TC13: rmmod khi con file dang mo ====
+[TC13]   ok   : rmmod bi tu choi: rmmod: can't unload module 'sbpipe': Resource temporarily unavailable
+[TC13]   ok   : module van con: sbpipe 20480 2 - Live 0xffffd89c292a6000 (O)
+[TC13]   ok   : dong fd roi rmmod thanh cong
+[TC13]   ok   : khong con node, class, major, module
+        [  121.568085] sbpipe: unregistered 2 devices and cleaned up
+[TC13] => PASS
+
+==== TC16: dmesg toan bo lan chay ====
+[TC16]   ok   : khong co oops/BUG/WARNING/lockdep/KASAN trong dmesg
+[TC16] => PASS
+
+################ TONG KET ################
+TC01  PASS nap module, hai thiet bi tu tao, major dong
+TC02  PASS lseek() tra ve ESPIPE (stream_open)
+TC03  PASS read() co du lieu: FIFO, toi da so byte yeu cau
+TC04  PASS read() rong, con writer: ngu den khi co du lieu
+TC05  PASS read() rong, khong con writer: tra ve 0
+TC06  PASS write() con cho: ghi nhieu nhat co the
+TC07  PASS write() buffer day: ngu den khi co cho
+TC08  PASS write() <= 64 byte khong xen ke (4 writer)
+TC09  PASS O_NONBLOCK: tra ve EAGAIN
+TC10  PASS tin hieu khi dang ngu: ERESTARTSYS
+TC11  PASS con tro user loi: EFAULT, buffer khong doi
+TC12  PASS poll(): POLLIN/POLLOUT va danh thuc
+TC15  PASS khong ngu khi giu lock ma ben danh thuc can
+TC17  PASS hai thiet bi khong dung chung trang thai
+TC18  PASS luong 8 MiB, kich thuoc ngau nhien, FIFO
+TC14  PASS stress 4 writer + 4 reader, 60s
+TC19  PASS tham so capacity; capacity sai bi tu choi
+TC13  PASS rmmod bi tu choi khi con fd; go sach sau khi dong
+TC16  PASS dmesg sach trong suot qua trinh kiem thu
+dat: 19   khong dat: 0
+KET QUA: TAT CA DAT
+run_tests.sh exit code: 0

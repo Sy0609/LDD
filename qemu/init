@@ -1,0 +1,52 @@
+#!/bin/busybox sh
+# /init cua initramfs thu nghiem sbpipe.
+#
+# Tham so kernel:
+#   sbtest=<nhan>   chay tests/run_tests.sh tu dong roi tat may
+#                   nhan = main | fault1 | fault2 | fault3
+#   stress=<giay>   thoi gian stress test (mac dinh 60)
+# Khong co sbtest= thi vao shell de lam viec tay.
+
+/bin/busybox --install -s /bin
+export PATH=/bin:/sbin
+
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+mkdir -p /tmp /mnt/host
+mount -t tmpfs tmpfs /tmp
+mount -t 9p -o trans=virtio,version=9p2000.L,msize=262144 host /mnt/host
+hostname sbpipe-qemu
+
+label=""
+stress=60
+for arg in $(cat /proc/cmdline); do
+	case "$arg" in
+	sbtest=*) label=${arg#sbtest=} ;;
+	stress=*) stress=${arg#stress=} ;;
+	esac
+done
+
+if [ -z "$label" ]; then
+	echo "sbpipe-qemu: /mnt/host = thu muc repo tren may host"
+	exec setsid cttyhack sh
+fi
+
+case "$label" in
+main)   ko=/mnt/host/driver/sbpipe.ko ;;
+fault*) ko=/mnt/host/driver/build/$label/sbpipe.ko ;;
+*)      echo "nhan khong hop le: $label"; poweroff -f ;;
+esac
+
+mkdir -p /mnt/host/logs
+log=/mnt/host/logs/run_$label.log
+cd /mnt/host/tests
+(
+	KO=$ko STRESS_SECS=$stress ./run_tests.sh
+	echo $? > /tmp/rc
+) 2>&1 | tee "$log"
+rc=$(cat /tmp/rc)
+dmesg > /mnt/host/logs/dmesg_$label.txt
+echo "run_tests.sh exit code: $rc" | tee -a "$log"
+sync
+poweroff -f

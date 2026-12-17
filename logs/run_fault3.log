@@ -1,0 +1,655 @@
+################ sbpipe test suite ################
+date      : Thu Dec 17 15:51:37 UTC 2026
+uname -r  : 7.0.14
+uname -m  : aarch64
+nproc     : 4
+module    : /mnt/host/driver/build/fault3/sbpipe.ko
+stress    : 60s, atomic: 10s, stream: 8 MiB
+kernel debug options:
+    CONFIG_KASAN=y
+    CONFIG_KASAN_GENERIC=y
+    CONFIG_SOFTLOCKUP_DETECTOR=y
+    CONFIG_DETECT_HUNG_TASK=y
+    CONFIG_PROVE_LOCKING=y
+    CONFIG_DEBUG_SPINLOCK=y
+    CONFIG_DEBUG_MUTEXES=y
+    CONFIG_DEBUG_ATOMIC_SLEEP=y
+    CONFIG_DEBUG_LIST=y
+
+dmesg: invalid option -- 'C'
+BusyBox v1.37.0 (Ubuntu 1:1.37.0-7ubuntu1) multi-call binary.
+
+Usage: dmesg [-cr] [-n LEVEL] [-s SIZE]
+
+Print or control the kernel ring buffer
+
+	-c		Clear ring buffer after printing
+	-n LEVEL	Set console logging level
+	-s SIZE		Buffer size
+	-r		Print raw message buffer
+==== TC01: nap module, tao /dev/sbpipe0 va /dev/sbpipe1 ====
+[TC01]   ok   : /dev/sbpipe0 la character device (510:0)
+[TC01]   ok   : /dev/sbpipe1 la character device (510:1)
+[TC01]   ok   : major dong 510 trong /proc/devices, minor 0 va 1
+        [   23.974387] sbpipe: registered 2 devices (major=510, minors=0..1, capacity=4096, fault=3)
+[TC01] => PASS
+
+==== TC02: lseek() tra ve ESPIPE (stream_open) ====
+[TC02]   ok   : lseek(SEEK_SET) = -1, errno=Illegal seek
+[TC02]   ok   : lseek(SEEK_CUR) = -1, errno=Illegal seek
+[TC02]   ok   : lseek(SEEK_END) = -1, errno=Illegal seek
+[TC02]   ok   : pread() = -1, errno=Illegal seek
+[TC02] PASS
+[TC02] => PASS
+
+==== TC03: read() co du lieu: FIFO, toi da so byte yeu cau ====
+[TC03]   ok   : write("ABCDEFGHIJ") = 10
+[TC03]   ok   : read(4) = 4 "ABCD" (mong doi 4 "ABCD")
+[TC03]   ok   : read(100) = 6 "EFGHIJ" (mong doi 6 "EFGHIJ")
+[TC03]   ok   : read() lan 3 = -1 errno=Resource temporarily unavailable: du lieu da bi xoa khoi buffer
+[TC03] PASS
+[TC03]   dmesg co 8 dong loi moi:
+        [   26.974208] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   27.195296] Call trace:
+        [   27.437589] [ BUG: Invalid wait context ]
+        [   28.063838] Call trace:
+        [   28.640593] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   28.641459] Call trace:
+        [   29.941791] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [   29.954389] Call trace:
+[TC03] => FAIL
+
+==== TC04: read() rong, con writer: ngu den khi co du lieu ====
+[TC04]   ok   : sau 500 ms reader van dang ngu (done=0)
+[TC04]   ok   : writer ghi 2 byte = 2
+[TC04]   ok   : reader duoc danh thuc trong 2 s
+[TC04]   ok   : read() tra ve 2 "hi", da ngu 879 ms
+[TC04]   ok   : thoi gian ngu >= 400 ms
+[TC04] PASS
+[TC04]   dmesg co 2 dong loi moi:
+        [   33.210952] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   33.273476] Call trace:
+[TC04] => FAIL
+
+==== TC05: read() rong, khong con writer: tra ve 0 ====
+[TC05]   ok   : (a) khong co writer: read() = 0 sau 0 ms
+[TC05]   ok   : (b) reader ngu khi writer con mo
+[TC05]   ok   : (b) reader thuc day khi writer dong
+[TC05]   ok   : (b) read() = 0 (mong doi 0)
+[TC05]   ok   : (c) du lieu con lai van doc duoc: read() = 2
+[TC05]   ok   : (c) sau khi doc het: read() = 0 (EOF)
+[TC05] PASS
+[TC05]   dmesg co 2 dong loi moi:
+        [   35.921665] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   35.960717] Call trace:
+[TC05] => FAIL
+
+==== TC06: write() con cho: ghi nhieu nhat co the ====
+[TC06]   ok   : write(3996) = 3996
+[TC06]   ok   : write(200) khi con 100 byte trong = 100 (mong doi 100)
+[TC06]   ok   : buffer day: write(1) = -1 errno=Resource temporarily unavailable
+[TC06]   ok   : doc lai 4096 byte, noi dung khop dung thu tu
+[TC06] PASS
+[TC06]   dmesg co 4 dong loi moi:
+        [   38.078879] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   38.079451] Call trace:
+        [   39.427636] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [   39.516145] Call trace:
+[TC06] => FAIL
+
+==== TC07: write() buffer day: ngu den khi co cho ====
+[TC07] da ghi day buffer: 4096 byte
+[TC07]   ok   : (a) writer 10 byte dang ngu khi buffer day
+[TC07]   ok   : (a) reader doc 10 byte = 10
+[TC07]   ok   : (a) writer duoc danh thuc
+[TC07]   ok   : (a) write() tra ve 10 sau 863 ms
+[TC07]   ok   : (b) writer 1000 byte dang ngu khi buffer day
+[TC07]   ok   : (b) reader doc 100 byte = 100
+[TC07]   ok   : (b) writer duoc danh thuc
+[TC07]   ok   : (b) write(1000) tra ve 100 (= so cho trong)
+[TC07] PASS
+[TC07]   dmesg co 8 dong loi moi:
+        [   41.811758] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   41.850795] Call trace:
+        [   42.960266] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   42.994624] Call trace:
+        [   44.952704] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [   45.091601] Call trace:
+        [   46.877495] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [   46.967232] Call trace:
+[TC07] => FAIL
+
+==== TC08: write() <= 64 byte khong xen ke (4 writer) ====
+[TC08]   ok   : writer 0: ghi 175 khoi, reader nhan 175 khoi nguyen ven
+[TC08]   ok   : writer 1: ghi 212 khoi, reader nhan 212 khoi nguyen ven
+[TC08]   ok   : writer 2: ghi 223 khoi, reader nhan 223 khoi nguyen ven
+[TC08]   ok   : writer 3: ghi 212 khoi, reader nhan 212 khoi nguyen ven
+[TC08]   ok   : so khoi bi tron lan / sai cau truc: 0
+[TC08]   ok   : khong con khoi do dang o cuoi luong (pos=0)
+[TC08]   ok   : tong: ghi 822, doc 822 khoi
+[TC08] PASS
+[TC08]   dmesg co 22 dong loi moi:
+        [   49.640564] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   49.654289] Call trace:
+        [   50.665656] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [   50.685606] Call trace:
+        [   51.737805] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   51.841824] Call trace:
+        [   52.801674] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [   52.818485] Call trace:
+        [   53.841449] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   53.855795] Call trace:
+        [   54.852392] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   54.916050] Call trace:
+        [   55.867654] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   55.873871] Call trace:
+        [   56.889454] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   56.949648] Call trace:
+        [   57.963694] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   58.028218] Call trace:
+        [   58.971805] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [   58.977880] Call trace:
+        [   60.007423] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [   60.055739] Call trace:
+[TC08] => FAIL
+
+==== TC09: O_NONBLOCK: tra ve EAGAIN ====
+[TC09]   ok   : buffer rong: read() = -1 errno=Resource temporarily unavailable
+[TC09]   ok   : ghi day buffer: 4096 byte (capacity=4096)
+[TC09]   ok   : buffer day: write(1) = -1 errno=Resource temporarily unavailable
+[TC09]   ok   : giai phong 10 byte: read(10) = 10
+[TC09]   ok   : con 10 byte trong: write(64) = -1 errno=Resource temporarily unavailable (khong ghi mot phan)
+[TC09]   ok   : write(10) vua du cho = 10
+[TC09]   ok   : tong so byte con lai = 4096 (mong doi 4096)
+[TC09] PASS
+[TC09]   dmesg co 4 dong loi moi:
+        [   66.438537] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   66.445944] Call trace:
+        [   67.556587] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [   67.563841] Call trace:
+[TC09] => FAIL
+
+==== TC10: tin hieu khi dang ngu: ERESTARTSYS ====
+[TC10]   ok   : (a) read() bi ngat sau 303 ms: ret=-1 errno=Interrupted system call
+[TC10]   ok   : (b) write() bi ngat sau 497 ms: ret=-1 errno=Interrupted system call
+[TC10]   ok   : (c) sau tin hieu (SA_RESTART) read() duoc khoi dong lai, van dang cho
+[TC10]   ok   : (c) read() hoan tat sau khi co du lieu
+[TC10]   ok   : (c) read() = 2 "ok"
+[TC10] PASS
+[TC10]   dmesg co 6 dong loi moi:
+        [   70.755255] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   70.757045] Call trace:
+        [   71.815915] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [   71.817191] Call trace:
+        [   73.132849] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   73.142740] Call trace:
+[TC10] => FAIL
+
+==== TC11: con tro user loi: EFAULT, buffer khong doi ====
+[TC11]   ok   : chuan bi: write("HELLO") = 5
+[TC11]   ok   : read() vao dia chi 0x8 = -1 errno=Bad address
+[TC11]   ok   : read() vao trang PROT_NONE = -1 errno=Bad address
+[TC11]   ok   : du lieu khong bi mat sau 2 lan EFAULT: read() = 5
+[TC11]   ok   : write() tu dia chi 0x8 = -1 errno=Bad address
+[TC11]   ok   : write(40) vat qua bien trang (20 byte hop le) = -1 errno=Bad address
+[TC11]   ok   : khong co byte nao duoc luu sau write() loi: read() = -1 errno=Resource temporarily unavailable
+[TC11]   ok   : chuan bi: write(40) = 40
+[TC11]   ok   : read(40) vat qua bien trang = -1 errno=Bad address
+[TC11]   ok   : 40 byte van con nguyen trong buffer: read() = 40
+[TC11] PASS
+[TC11]   dmesg co 6 dong loi moi:
+        [   75.788728] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   75.840253] Call trace:
+        [   77.148498] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [   77.178686] Call trace:
+        [   78.156633] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   78.204510] Call trace:
+[TC11] => FAIL
+
+==== TC12: poll(): POLLIN/POLLOUT va danh thuc ====
+[TC12]   ok   : buffer rong: reader revents=0x0, khong co POLLIN
+[TC12]   ok   : buffer rong: writer revents=0x4, co POLLOUT
+[TC12]   ok   : co 1 byte: reader revents=0x1, co POLLIN
+[TC12]   ok   : buffer day: writer revents=0x0, khong co POLLOUT
+[TC12]   ok   : buffer day: reader revents=0x1, co POLLIN
+[TC12]   ok   : poll(POLLOUT) dang cho khi buffer day
+[TC12]   ok   : poll(POLLOUT) thuc day sau 383 ms, revents=0x4
+[TC12]   ok   : poll(POLLIN) dang cho khi buffer rong
+[TC12]   ok   : poll(POLLIN) thuc day sau 771 ms, revents=0x1
+[TC12]   info : rong va khong con writer: revents=0x10 (POLLHUP=0x10)
+[TC12] PASS
+[TC12]   dmesg co 8 dong loi moi:
+        [   80.976729] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   81.160056] Call trace:
+        [   82.339964] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [   82.480940] Call trace:
+        [   83.579489] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [   83.580187] Call trace:
+        [   84.633286] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   84.643822] Call trace:
+[TC12] => FAIL
+
+==== TC15: khong ngu khi giu lock ma ben danh thuc can ====
+[TC15]   ok   : (a) writer ghi xong trong 242 ms khi 4 reader dang ngu
+[TC15]   ok   : (a) ca 4 reader duoc danh thuc
+[TC15]   ok   : (b) reader doc 256 byte trong 245 ms khi 4 writer dang ngu
+[TC15]   ok   : (b) ca 4 writer duoc danh thuc va ghi xong
+[TC15] PASS
+[TC15]   dmesg co 6 dong loi moi:
+        [   87.757486] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   87.758157] Call trace:
+        [   89.015603] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   89.025050] Call trace:
+        [   90.649485] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [   90.650277] Call trace:
+[TC15] => FAIL
+
+==== TC17: hai thiet bi khong dung chung trang thai ====
+[TC17]   ok   : ghi "abc" vao sbpipe0 = 3
+[TC17]   ok   : sbpipe1 van rong: read() = -1 errno=Resource temporarily unavailable
+[TC17]   ok   : sbpipe0 tra ve dung "abc" (3)
+[TC17]   ok   : sbpipe1 tra ve dung "XY" (2)
+[TC17] PASS
+[TC17]   dmesg co 4 dong loi moi:
+        [   93.122693] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   93.125677] Call trace:
+        [   94.466930] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [   94.541985] Call trace:
+[TC17] => FAIL
+
+==== TC18: luong 8 MiB, kich thuoc ngau nhien, FIFO ====
+[TC18] FAIL : watchdog timeout sau 120 s (test bi treo)
+[TC18]   stack cua tid 303:
+[TC18]     [<0>] proc_pid_stack+0x10c/0x1e8
+[TC18]     [<0>] proc_single_show+0xf4/0x204
+[TC18]     [<0>] seq_read_iter+0x264/0xec0
+[TC18]     [<0>] seq_read+0x254/0x450
+[TC18]     [<0>] vfs_read+0x18c/0xab0
+[TC18]     [<0>] ksys_read+0xe8/0x1cc
+[TC18]     [<0>] __arm64_sys_read+0x68/0xb4
+[TC18]     [<0>] invoke_syscall.constprop.0+0x5c/0x280
+[TC18]     [<0>] el0_svc_common.constprop.0+0xa0/0x240
+[TC18]     [<0>] do_el0_svc+0x3c/0x60
+[TC18]     [<0>] el0_svc+0x48/0x260
+[TC18]     [<0>] el0t_64_sync_handler+0xa0/0xe4
+[TC18]     [<0>] el0t_64_sync+0x198/0x19c
+[TC18]   stack cua tid 304:
+[TC18]     [<0>] 0x100000000
+[TC18] FAIL
+[TC18]   dmesg co 112 dong loi moi:
+        [  161.116324] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  161.159707] Call trace:
+        [  162.202361] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  162.228355] Call trace:
+        [  163.182111] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  163.203157] Call trace:
+        [  164.194753] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  164.201009] Call trace:
+        [  165.202227] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  165.250564] Call trace:
+        [  166.204437] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  166.204748] Call trace:
+        [  167.202415] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  167.206996] Call trace:
+        [  168.213875] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  168.260237] Call trace:
+        [  169.264990] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  169.362237] Call trace:
+        [  170.386730] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  170.402414] Call trace:
+        [  171.351779] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  171.373813] Call trace:
+        [  172.444635] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  172.590447] Call trace:
+        [  173.435778] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  173.486305] Call trace:
+        [  174.524714] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  174.573907] Call trace:
+        [  175.552000] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  175.590098] Call trace:
+        [  176.560827] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  176.656170] Call trace:
+        [  177.676517] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  177.677080] Call trace:
+        [  178.645162] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  178.681243] Call trace:
+        [  179.733437] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  179.770192] Call trace:
+        [  180.814070] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  180.932194] Call trace:
+        [  181.863128] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  181.902517] Call trace:
+        [  182.966199] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  183.081362] Call trace:
+        [  183.980484] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  184.024575] Call trace:
+        [  184.997273] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  185.006792] Call trace:
+        [  186.031811] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  186.032531] Call trace:
+        [  187.064528] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  187.107103] Call trace:
+        [  188.128427] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  188.128813] Call trace:
+        [  189.142663] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  189.184172] Call trace:
+        [  190.173703] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  190.188987] Call trace:
+        [  191.191802] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  191.236175] Call trace:
+        [  192.196814] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  192.239630] Call trace:
+        [  193.234492] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  193.241037] Call trace:
+        [  194.257882] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  194.316405] Call trace:
+        [  195.288410] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  195.289708] Call trace:
+        [  196.306354] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  196.379503] Call trace:
+        [  197.335647] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  197.335933] Call trace:
+        [  198.360538] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  198.465069] Call trace:
+        [  199.358802] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  199.399231] Call trace:
+        [  200.387660] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  200.388054] Call trace:
+        [  201.398386] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  201.446301] Call trace:
+        [  202.421549] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  202.421846] Call trace:
+        [  203.470746] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  203.480341] Call trace:
+        [  204.566700] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  204.576676] Call trace:
+        [  205.720201] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  205.843258] Call trace:
+        [  206.792804] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  206.849935] Call trace:
+        [  207.798939] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  207.880790] Call trace:
+        [  208.886919] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  208.942757] Call trace:
+        [  209.899353] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  209.960984] Call trace:
+        [  210.994335] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  211.002705] Call trace:
+        [  211.998387] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  212.001368] Call trace:
+        [  213.007761] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  213.086634] Call trace:
+        [  214.026164] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  214.105114] Call trace:
+        [  215.039597] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  215.083614] Call trace:
+        [  216.068833] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  216.104247] Call trace:
+        [  217.096361] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  217.141543] Call trace:
+        [  218.133304] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  218.177749] Call trace:
+[TC18] => FAIL
+
+==== TC14: stress 4 writer + 4 reader, 60s ====
+[TC14] 4 writer + 4 reader, record 32 byte, thoi gian 60 s
+[TC14]   t= 10s  da doc 1122 record
+[TC14]   t= 20s  da doc 2614 record
+[TC14]   t= 30s  da doc 3596 record
+[TC14]   t= 40s  da doc 4440 record
+[TC14]   t= 50s  da doc 5395 record
+[TC14]   t= 60s  da doc 6302 record
+[TC14]   writer 0: 1523 record
+[TC14]   writer 1: 1695 record
+[TC14]   writer 2: 1661 record
+[TC14]   writer 3: 1642 record
+[TC14]   tong ghi 6521 record (208672 byte), tong doc 6370 record
+[TC14]   FAIL : loi kich thuoc / doc lech record: 1
+[TC14]   FAIL : record hong (checksum/noi dung sai): 267
+[TC14]   FAIL : record bi mat: 151
+[TC14]   ok   : record bi doc hai lan: 0
+[TC14]   ok   : record la (khong duoc ghi): 0
+[TC14]   ok   : vi pham thu tu FIFO trong mot reader: 0
+[TC14]   FAIL : moi record duoc doc dung mot lan (6370/6521)
+[TC14] FAIL
+[TC14] => FAIL
+
+==== TC19: tham so module capacity ====
+[TC19]   ok   : /sys/module/sbpipe/parameters/capacity = 128
+[TC19]   ok   : ghi day buffer duoc 128 byte (mong doi 128)
+[TC19]   ok   : doc lai dung 128 byte
+[TC19] PASS
+[TC19]   ok   : insmod capacity=10 bi tu choi
+        [  354.602427] sbpipe: capacity=10 ngoai khoang [64, 1048576]
+        [  354.911629] sbpipe: capacity=10 ngoai khoang [64, 1048576]
+[TC19]   ok   : init that bai khong de lai node/major
+[TC19] => PASS
+
+==== TC13: rmmod khi con file dang mo ====
+[TC13]   ok   : rmmod bi tu choi: rmmod: can't unload module 'sbpipe': Resource temporarily unavailable
+[TC13]   ok   : module van con: sbpipe 20480 2 - Live 0xffffbdf070490000 (O)
+[TC13]   ok   : dong fd roi rmmod thanh cong
+[TC13]   ok   : khong con node, class, major, module
+        [  356.268029] sbpipe: unregistered 2 devices and cleaned up
+[TC13] => PASS
+
+==== TC16: dmesg toan bo lan chay ====
+[TC16]   FAIL : 192 dong loi trong dmesg
+[TC16]   dmesg co 192 dong loi moi:
+        [  196.306354] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  196.379503] Call trace:
+        [  197.335647] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  197.335933] Call trace:
+        [  198.360538] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  198.465069] Call trace:
+        [  199.358802] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  199.399231] Call trace:
+        [  200.387660] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  200.388054] Call trace:
+        [  201.398386] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  201.446301] Call trace:
+        [  202.421549] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  202.421846] Call trace:
+        [  203.470746] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  203.480341] Call trace:
+        [  204.566700] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  204.576676] Call trace:
+        [  205.720201] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  205.843258] Call trace:
+        [  206.792804] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  206.849935] Call trace:
+        [  207.798939] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  207.880790] Call trace:
+        [  208.886919] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  208.942757] Call trace:
+        [  209.899353] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  209.960984] Call trace:
+        [  210.994335] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  211.002705] Call trace:
+        [  211.998387] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  212.001368] Call trace:
+        [  213.007761] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  213.086634] Call trace:
+        [  214.026164] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  214.105114] Call trace:
+        [  215.039597] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  215.083614] Call trace:
+        [  216.068833] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  216.104247] Call trace:
+        [  217.096361] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  217.141543] Call trace:
+        [  218.133304] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  218.177749] Call trace:
+        [  256.358895] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  256.368255] Call trace:
+        [  257.430212] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  257.512218] Call trace:
+        [  258.448178] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  258.489844] Call trace:
+        [  259.447541] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  259.529814] Call trace:
+        [  260.464198] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  260.466134] Call trace:
+        [  261.503603] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  261.509399] Call trace:
+        [  262.611496] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  262.687640] Call trace:
+        [  263.647026] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  263.657508] Call trace:
+        [  264.668636] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  264.709952] Call trace:
+        [  265.687057] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  265.743046] Call trace:
+        [  266.692640] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  266.795177] Call trace:
+        [  267.717403] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  267.752866] Call trace:
+        [  268.719966] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  268.726243] Call trace:
+        [  269.754068] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  269.842884] Call trace:
+        [  270.867047] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  270.996807] Call trace:
+        [  271.875200] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  271.934293] Call trace:
+        [  272.892702] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  272.997764] Call trace:
+        [  273.949155] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  273.954313] Call trace:
+        [  274.995655] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  274.996009] Call trace:
+        [  276.030989] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  276.123632] Call trace:
+        [  277.059702] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  277.084029] Call trace:
+        [  278.061615] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  278.145919] Call trace:
+        [  279.060322] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  279.185735] Call trace:
+        [  280.122731] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  280.181157] Call trace:
+        [  281.111348] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  281.123152] Call trace:
+        [  282.135674] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  282.173359] Call trace:
+        [  283.206008] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  283.219895] Call trace:
+        [  284.315902] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  284.322945] Call trace:
+        [  285.340922] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  285.414776] Call trace:
+        [  286.369425] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  286.539276] Call trace:
+        [  287.372395] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  287.406096] Call trace:
+        [  288.400046] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  288.514000] Call trace:
+        [  289.426920] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  289.441474] Call trace:
+        [  290.431222] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  290.459669] Call trace:
+        [  291.489316] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  291.565698] Call trace:
+        [  292.517899] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  292.562309] Call trace:
+        [  293.538867] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  293.556710] Call trace:
+        [  294.550849] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  294.573639] Call trace:
+        [  295.566221] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  295.610983] Call trace:
+        [  296.577989] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  296.583257] Call trace:
+        [  297.587483] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  297.632995] Call trace:
+        [  298.588842] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  298.628091] Call trace:
+        [  299.620555] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  299.753475] Call trace:
+        [  300.689424] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  300.785018] Call trace:
+        [  301.786037] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  301.901780] Call trace:
+        [  302.786251] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  302.871038] Call trace:
+        [  303.808172] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  303.855667] Call trace:
+        [  304.840156] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  304.874727] Call trace:
+        [  305.882857] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  305.883295] Call trace:
+        [  306.906555] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  306.909559] Call trace:
+        [  307.918510] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  307.950988] Call trace:
+        [  308.925043] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  308.949993] Call trace:
+        [  309.942317] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  309.980657] Call trace:
+        [  310.967093] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  311.060784] Call trace:
+        [  312.033281] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  312.033638] Call trace:
+        [  313.208249] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  313.257854] Call trace:
+        [  314.209351] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  314.212740] Call trace:
+        [  315.248521] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  315.317351] Call trace:
+        [  316.246096] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  316.259222] Call trace:
+        [  317.298197] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  317.298543] Call trace:
+        [  318.327186] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  318.350454] Call trace:
+        [  319.316448] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  319.351138] Call trace:
+        [  320.346490] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  320.482491] Call trace:
+        [  321.530868] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  321.617541] Call trace:
+        [  322.605217] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  322.638323] Call trace:
+        [  323.691242] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  323.744551] Call trace:
+        [  324.704706] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  324.777560] Call trace:
+        [  325.799338] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  325.862252] Call trace:
+        [  326.831386] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  326.839543] Call trace:
+        [  327.878851] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+        [  327.939884] Call trace:
+        [  328.881524] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  328.885149] Call trace:
+        [  329.900293] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  329.976852] Call trace:
+        [  330.902898] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  330.923811] Call trace:
+        [  352.883060] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+        [  352.901200] Call trace:
+[TC16] => FAIL
+
+################ TONG KET ################
+TC01  PASS nap module, hai thiet bi tu tao, major dong
+TC02  PASS lseek() tra ve ESPIPE (stream_open)
+TC03  FAIL read() co du lieu: FIFO, toi da so byte yeu cau
+TC04  FAIL read() rong, con writer: ngu den khi co du lieu
+TC05  FAIL read() rong, khong con writer: tra ve 0
+TC06  FAIL write() con cho: ghi nhieu nhat co the
+TC07  FAIL write() buffer day: ngu den khi co cho
+TC08  FAIL write() <= 64 byte khong xen ke (4 writer)
+TC09  FAIL O_NONBLOCK: tra ve EAGAIN
+TC10  FAIL tin hieu khi dang ngu: ERESTARTSYS
+TC11  FAIL con tro user loi: EFAULT, buffer khong doi
+TC12  FAIL poll(): POLLIN/POLLOUT va danh thuc
+TC15  FAIL khong ngu khi giu lock ma ben danh thuc can
+TC17  FAIL hai thiet bi khong dung chung trang thai
+TC18  FAIL luong 8 MiB, kich thuoc ngau nhien, FIFO
+TC14  FAIL stress 4 writer + 4 reader, 60s
+TC19  PASS tham so capacity; capacity sai bi tu choi
+TC13  PASS rmmod bi tu choi khi con fd; go sach sau khi dong
+TC16  FAIL dmesg sach trong suot qua trinh kiem thu
+dat: 4   khong dat: 15
+KET QUA: CO TEST KHONG DAT
+run_tests.sh exit code: 1

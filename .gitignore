@@ -1,0 +1,36 @@
+# Kernel module build artifacts
+*.o
+*.ko
+*.mod
+*.mod.c
+*.mod.o
+*.cmd
+.*.cmd
+*.symvers
+*.order
+.tmp_versions/
+.cache.mk
+
+# Editor / OS
+.vscode/
+*.swp
+Thumbs.db
+.DS_Store
+
+# Course materials (do not publish)
+Slide/
+*.pdf
+
+# Build outputs
+driver/build/
+tests/sbpipe_test
+*.mod.o
+modules.order
+Module.symvers
+
+# Raw QEMU console output (rat lon); log chinh nam trong logs/run_*.log, logs/dmesg_*.txt
+logs/console_*.txt
+
+# Bao cao nop rieng (PDF), khong dua vao repo
+report/
+logs/trial/

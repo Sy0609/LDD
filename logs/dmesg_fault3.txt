@@ -1,0 +1,2409 @@
+[  195.304346]  el0t_64_sync_handler+0xa0/0xe4
+[  195.304376]  el0t_64_sync+0x198/0x19c
+[  196.306354] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  196.342824] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 302, name: sbpipe_test
+[  196.342901] preempt_count: 1, expected: 0
+[  196.342923] RCU nest depth: 0, expected: 0
+[  196.343886] INFO: lockdep is turned off.
+[  196.356913] CPU: 1 UID: 0 PID: 302 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  196.364263] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  196.375260] Hardware name: linux,dummy-virt (DT)
+[  196.379503] Call trace:
+[  196.383831]  show_stack+0x18/0x24 (C)
+[  196.384383]  dump_stack_lvl+0x70/0x98
+[  196.384462]  dump_stack+0x1c/0x28
+[  196.386904]  __might_resched+0x388/0x578
+[  196.425516]  __might_sleep+0x8c/0x18c
+[  196.425748]  __might_fault+0x5c/0x148
+[  196.425830]  sbpipe_read+0x334/0x720 [sbpipe]
+[  196.426083]  vfs_read+0x18c/0xab0
+[  196.426332]  ksys_read+0x17c/0x1cc
+[  196.426377]  __arm64_sys_read+0x68/0xb4
+[  196.432053]  invoke_syscall.constprop.0+0x5c/0x280
+[  196.438845]  el0_svc_common.constprop.0+0xa0/0x240
+[  196.458239]  do_el0_svc+0x3c/0x60
+[  196.472597]  el0_svc+0x48/0x260
+[  196.472741]  el0t_64_sync_handler+0xa0/0xe4
+[  196.472903]  el0t_64_sync+0x198/0x19c
+[  197.335647] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  197.335761] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 304, name: sbpipe_test
+[  197.335791] preempt_count: 1, expected: 0
+[  197.335808] RCU nest depth: 0, expected: 0
+[  197.335825] INFO: lockdep is turned off.
+[  197.335863] CPU: 2 UID: 0 PID: 304 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  197.335903] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  197.335916] Hardware name: linux,dummy-virt (DT)
+[  197.335933] Call trace:
+[  197.335956]  show_stack+0x18/0x24 (C)
+[  197.336025]  dump_stack_lvl+0x70/0x98
+[  197.336051]  dump_stack+0x1c/0x28
+[  197.336076]  __might_resched+0x388/0x578
+[  197.349279]  __might_sleep+0x8c/0x18c
+[  197.350618]  __might_fault+0x5c/0x148
+[  197.351671]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  197.356583]  vfs_write+0x1d4/0xc74
+[  197.356762]  ksys_write+0x17c/0x1cc
+[  197.363124]  __arm64_sys_write+0x68/0xb4
+[  197.377205]  invoke_syscall.constprop.0+0x5c/0x280
+[  197.377422]  el0_svc_common.constprop.0+0xa0/0x240
+[  197.377609]  do_el0_svc+0x3c/0x60
+[  197.382211]  el0_svc+0x48/0x260
+[  197.392980]  el0t_64_sync_handler+0xa0/0xe4
+[  197.394749]  el0t_64_sync+0x198/0x19c
+[  198.360538] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  198.368899] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 304, name: sbpipe_test
+[  198.432632] preempt_count: 1, expected: 0
+[  198.436765] RCU nest depth: 0, expected: 0
+[  198.453222] INFO: lockdep is turned off.
+[  198.463205] CPU: 0 UID: 0 PID: 304 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  198.464957] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  198.465045] Hardware name: linux,dummy-virt (DT)
+[  198.465069] Call trace:
+[  198.469196]  show_stack+0x18/0x24 (C)
+[  198.471126]  dump_stack_lvl+0x70/0x98
+[  198.475163]  dump_stack+0x1c/0x28
+[  198.479395]  __might_resched+0x388/0x578
+[  198.483246]  __might_sleep+0x8c/0x18c
+[  198.483332]  __might_fault+0x5c/0x148
+[  198.483472]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  198.483564]  vfs_write+0x1d4/0xc74
+[  198.483602]  ksys_write+0x17c/0x1cc
+[  198.483630]  __arm64_sys_write+0x68/0xb4
+[  198.490567]  invoke_syscall.constprop.0+0x5c/0x280
+[  198.504692]  el0_svc_common.constprop.0+0xa0/0x240
+[  198.519059]  do_el0_svc+0x3c/0x60
+[  198.520197]  el0_svc+0x48/0x260
+[  198.520293]  el0t_64_sync_handler+0xa0/0xe4
+[  198.520322]  el0t_64_sync+0x198/0x19c
+[  199.358802] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  199.358947] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 302, name: sbpipe_test
+[  199.361612] preempt_count: 1, expected: 0
+[  199.399006] RCU nest depth: 0, expected: 0
+[  199.399081] INFO: lockdep is turned off.
+[  199.399135] CPU: 2 UID: 0 PID: 302 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  199.399191] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  199.399208] Hardware name: linux,dummy-virt (DT)
+[  199.399231] Call trace:
+[  199.400251]  show_stack+0x18/0x24 (C)
+[  199.403409]  dump_stack_lvl+0x70/0x98
+[  199.406305]  dump_stack+0x1c/0x28
+[  199.411615]  __might_resched+0x388/0x578
+[  199.419193]  __might_sleep+0x8c/0x18c
+[  199.422860]  __might_fault+0x5c/0x148
+[  199.432295]  sbpipe_read+0x334/0x720 [sbpipe]
+[  199.435508]  vfs_read+0x18c/0xab0
+[  199.444161]  ksys_read+0x17c/0x1cc
+[  199.453669]  __arm64_sys_read+0x68/0xb4
+[  199.459602]  invoke_syscall.constprop.0+0x5c/0x280
+[  199.464480]  el0_svc_common.constprop.0+0xa0/0x240
+[  199.468493]  do_el0_svc+0x3c/0x60
+[  199.489205]  el0_svc+0x48/0x260
+[  199.492128]  el0t_64_sync_handler+0xa0/0xe4
+[  199.503612]  el0t_64_sync+0x198/0x19c
+[  200.387660] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  200.387863] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 302, name: sbpipe_test
+[  200.387909] preempt_count: 1, expected: 0
+[  200.387927] RCU nest depth: 0, expected: 0
+[  200.387944] INFO: lockdep is turned off.
+[  200.387983] CPU: 1 UID: 0 PID: 302 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  200.388023] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  200.388036] Hardware name: linux,dummy-virt (DT)
+[  200.388054] Call trace:
+[  200.388130]  show_stack+0x18/0x24 (C)
+[  200.388218]  dump_stack_lvl+0x70/0x98
+[  200.389214]  dump_stack+0x1c/0x28
+[  200.391024]  __might_resched+0x388/0x578
+[  200.392245]  __might_sleep+0x8c/0x18c
+[  200.404432]  __might_fault+0x5c/0x148
+[  200.411100]  sbpipe_read+0x334/0x720 [sbpipe]
+[  200.412150]  vfs_read+0x18c/0xab0
+[  200.420242]  ksys_read+0x17c/0x1cc
+[  200.421442]  __arm64_sys_read+0x68/0xb4
+[  200.426459]  invoke_syscall.constprop.0+0x5c/0x280
+[  200.432240]  el0_svc_common.constprop.0+0xa0/0x240
+[  200.432425]  do_el0_svc+0x3c/0x60
+[  200.432499]  el0_svc+0x48/0x260
+[  200.445811]  el0t_64_sync_handler+0xa0/0xe4
+[  200.456554]  el0t_64_sync+0x198/0x19c
+[  201.398386] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  201.400074] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 304, name: sbpipe_test
+[  201.437851] preempt_count: 1, expected: 0
+[  201.437923] RCU nest depth: 0, expected: 0
+[  201.437952] INFO: lockdep is turned off.
+[  201.438091] CPU: 0 UID: 0 PID: 304 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  201.438276] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  201.438296] Hardware name: linux,dummy-virt (DT)
+[  201.446301] Call trace:
+[  201.453868]  show_stack+0x18/0x24 (C)
+[  201.460139]  dump_stack_lvl+0x70/0x98
+[  201.469098]  dump_stack+0x1c/0x28
+[  201.481279]  __might_resched+0x388/0x578
+[  201.481469]  __might_sleep+0x8c/0x18c
+[  201.481515]  __might_fault+0x5c/0x148
+[  201.481554]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  201.481933]  vfs_write+0x1d4/0xc74
+[  201.489767]  ksys_write+0x17c/0x1cc
+[  201.506058]  __arm64_sys_write+0x68/0xb4
+[  201.508755]  invoke_syscall.constprop.0+0x5c/0x280
+[  201.518295]  el0_svc_common.constprop.0+0xa0/0x240
+[  201.522142]  do_el0_svc+0x3c/0x60
+[  201.522435]  el0_svc+0x48/0x260
+[  201.522633]  el0t_64_sync_handler+0xa0/0xe4
+[  201.522819]  el0t_64_sync+0x198/0x19c
+[  202.421549] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  202.421657] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 302, name: sbpipe_test
+[  202.421687] preempt_count: 1, expected: 0
+[  202.421715] RCU nest depth: 0, expected: 0
+[  202.421739] INFO: lockdep is turned off.
+[  202.421779] CPU: 0 UID: 0 PID: 302 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  202.421817] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  202.421830] Hardware name: linux,dummy-virt (DT)
+[  202.421846] Call trace:
+[  202.421859]  show_stack+0x18/0x24 (C)
+[  202.422042]  dump_stack_lvl+0x70/0x98
+[  202.422130]  dump_stack+0x1c/0x28
+[  202.422159]  __might_resched+0x388/0x578
+[  202.422188]  __might_sleep+0x8c/0x18c
+[  202.422214]  __might_fault+0x5c/0x148
+[  202.422952]  sbpipe_read+0x334/0x720 [sbpipe]
+[  202.423806]  vfs_read+0x18c/0xab0
+[  202.424958]  ksys_read+0x17c/0x1cc
+[  202.430194]  __arm64_sys_read+0x68/0xb4
+[  202.432394]  invoke_syscall.constprop.0+0x5c/0x280
+[  202.442671]  el0_svc_common.constprop.0+0xa0/0x240
+[  202.449532]  do_el0_svc+0x3c/0x60
+[  202.455730]  el0_svc+0x48/0x260
+[  202.469902]  el0t_64_sync_handler+0xa0/0xe4
+[  202.470466]  el0t_64_sync+0x198/0x19c
+[  203.470746] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  203.470872] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 302, name: sbpipe_test
+[  203.470904] preempt_count: 1, expected: 0
+[  203.470922] RCU nest depth: 0, expected: 0
+[  203.470940] INFO: lockdep is turned off.
+[  203.477548] CPU: 0 UID: 0 PID: 302 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  203.479080] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  203.479138] Hardware name: linux,dummy-virt (DT)
+[  203.480341] Call trace:
+[  203.480407]  show_stack+0x18/0x24 (C)
+[  203.486221]  dump_stack_lvl+0x70/0x98
+[  203.487240]  dump_stack+0x1c/0x28
+[  203.493467]  __might_resched+0x388/0x578
+[  203.494417]  __might_sleep+0x8c/0x18c
+[  203.494466]  __might_fault+0x5c/0x148
+[  203.498686]  sbpipe_read+0x334/0x720 [sbpipe]
+[  203.506420]  vfs_read+0x18c/0xab0
+[  203.522014]  ksys_read+0x17c/0x1cc
+[  203.522092]  __arm64_sys_read+0x68/0xb4
+[  203.522117]  invoke_syscall.constprop.0+0x5c/0x280
+[  203.522273]  el0_svc_common.constprop.0+0xa0/0x240
+[  203.522345]  do_el0_svc+0x3c/0x60
+[  203.522373]  el0_svc+0x48/0x260
+[  203.535692]  el0t_64_sync_handler+0xa0/0xe4
+[  203.548442]  el0t_64_sync+0x198/0x19c
+[  204.566700] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  204.567702] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 304, name: sbpipe_test
+[  204.568510] preempt_count: 1, expected: 0
+[  204.570252] RCU nest depth: 0, expected: 0
+[  204.576465] INFO: lockdep is turned off.
+[  204.576586] CPU: 0 UID: 0 PID: 304 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  204.576642] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  204.576657] Hardware name: linux,dummy-virt (DT)
+[  204.576676] Call trace:
+[  204.577517]  show_stack+0x18/0x24 (C)
+[  204.581061]  dump_stack_lvl+0x70/0x98
+[  204.581945]  dump_stack+0x1c/0x28
+[  204.582005]  __might_resched+0x388/0x578
+[  204.582057]  __might_sleep+0x8c/0x18c
+[  204.582893]  __might_fault+0x5c/0x148
+[  204.584670]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  204.588949]  vfs_write+0x1d4/0xc74
+[  204.599117]  ksys_write+0x17c/0x1cc
+[  204.600214]  __arm64_sys_write+0x68/0xb4
+[  204.606856]  invoke_syscall.constprop.0+0x5c/0x280
+[  204.613086]  el0_svc_common.constprop.0+0xa0/0x240
+[  204.620068]  do_el0_svc+0x3c/0x60
+[  204.628884]  el0_svc+0x48/0x260
+[  204.629940]  el0t_64_sync_handler+0xa0/0xe4
+[  204.630853]  el0t_64_sync+0x198/0x19c
+[  205.720201] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  205.720299] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 304, name: sbpipe_test
+[  205.721237] preempt_count: 1, expected: 0
+[  205.723138] RCU nest depth: 0, expected: 0
+[  205.765624] INFO: lockdep is turned off.
+[  205.788917] CPU: 2 UID: 0 PID: 304 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  205.800696] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  205.834189] Hardware name: linux,dummy-virt (DT)
+[  205.843258] Call trace:
+[  205.845478]  show_stack+0x18/0x24 (C)
+[  205.857665]  dump_stack_lvl+0x70/0x98
+[  205.859669]  dump_stack+0x1c/0x28
+[  205.859746]  __might_resched+0x388/0x578
+[  205.859795]  __might_sleep+0x8c/0x18c
+[  205.859908]  __might_fault+0x5c/0x148
+[  205.859980]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  205.860050]  vfs_write+0x1d4/0xc74
+[  205.860094]  ksys_write+0x17c/0x1cc
+[  205.860323]  __arm64_sys_write+0x68/0xb4
+[  205.860405]  invoke_syscall.constprop.0+0x5c/0x280
+[  205.860456]  el0_svc_common.constprop.0+0xa0/0x240
+[  205.860499]  do_el0_svc+0x3c/0x60
+[  205.860535]  el0_svc+0x48/0x260
+[  205.860578]  el0t_64_sync_handler+0xa0/0xe4
+[  205.867991]  el0t_64_sync+0x198/0x19c
+[  206.792804] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  206.799578] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 304, name: sbpipe_test
+[  206.848725] preempt_count: 1, expected: 0
+[  206.848788] RCU nest depth: 0, expected: 0
+[  206.848812] INFO: lockdep is turned off.
+[  206.848860] CPU: 1 UID: 0 PID: 304 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  206.848917] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  206.849838] Hardware name: linux,dummy-virt (DT)
+[  206.849935] Call trace:
+[  206.849956]  show_stack+0x18/0x24 (C)
+[  206.850071]  dump_stack_lvl+0x70/0x98
+[  206.850104]  dump_stack+0x1c/0x28
+[  206.850129]  __might_resched+0x388/0x578
+[  206.850158]  __might_sleep+0x8c/0x18c
+[  206.850371]  __might_fault+0x5c/0x148
+[  206.853074]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  206.856373]  vfs_write+0x1d4/0xc74
+[  206.857208]  ksys_write+0x17c/0x1cc
+[  206.865758]  __arm64_sys_write+0x68/0xb4
+[  206.868247]  invoke_syscall.constprop.0+0x5c/0x280
+[  206.876621]  el0_svc_common.constprop.0+0xa0/0x240
+[  206.881647]  do_el0_svc+0x3c/0x60
+[  206.881723]  el0_svc+0x48/0x260
+[  206.881768]  el0t_64_sync_handler+0xa0/0xe4
+[  206.881921]  el0t_64_sync+0x198/0x19c
+[  207.798939] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  207.799107] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 302, name: sbpipe_test
+[  207.804176] preempt_count: 1, expected: 0
+[  207.839896] RCU nest depth: 0, expected: 0
+[  207.842773] INFO: lockdep is turned off.
+[  207.878632] CPU: 1 UID: 0 PID: 302 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  207.878742] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  207.878906] Hardware name: linux,dummy-virt (DT)
+[  207.880790] Call trace:
+[  207.880872]  show_stack+0x18/0x24 (C)
+[  207.884490]  dump_stack_lvl+0x70/0x98
+[  207.885601]  dump_stack+0x1c/0x28
+[  207.889145]  __might_resched+0x388/0x578
+[  207.891946]  __might_sleep+0x8c/0x18c
+[  207.892030]  __might_fault+0x5c/0x148
+[  207.892065]  sbpipe_read+0x334/0x720 [sbpipe]
+[  207.892113]  vfs_read+0x18c/0xab0
+[  207.892140]  ksys_read+0x17c/0x1cc
+[  207.892163]  __arm64_sys_read+0x68/0xb4
+[  207.892185]  invoke_syscall.constprop.0+0x5c/0x280
+[  207.893097]  el0_svc_common.constprop.0+0xa0/0x240
+[  207.894806]  do_el0_svc+0x3c/0x60
+[  207.898962]  el0_svc+0x48/0x260
+[  207.899006]  el0t_64_sync_handler+0xa0/0xe4
+[  207.899122]  el0t_64_sync+0x198/0x19c
+[  208.886919] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  208.911379] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 302, name: sbpipe_test
+[  208.913449] preempt_count: 1, expected: 0
+[  208.932474] RCU nest depth: 0, expected: 0
+[  208.934333] INFO: lockdep is turned off.
+[  208.936271] CPU: 1 UID: 0 PID: 302 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  208.938104] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  208.940290] Hardware name: linux,dummy-virt (DT)
+[  208.942757] Call trace:
+[  208.944066]  show_stack+0x18/0x24 (C)
+[  208.946156]  dump_stack_lvl+0x70/0x98
+[  208.946972]  dump_stack+0x1c/0x28
+[  208.950872]  __might_resched+0x388/0x578
+[  208.953072]  __might_sleep+0x8c/0x18c
+[  208.953172]  __might_fault+0x5c/0x148
+[  208.953205]  sbpipe_read+0x334/0x720 [sbpipe]
+[  208.953251]  vfs_read+0x18c/0xab0
+[  208.953290]  ksys_read+0x17c/0x1cc
+[  208.953312]  __arm64_sys_read+0x68/0xb4
+[  208.953562]  invoke_syscall.constprop.0+0x5c/0x280
+[  208.958802]  el0_svc_common.constprop.0+0xa0/0x240
+[  208.960971]  do_el0_svc+0x3c/0x60
+[  208.969358]  el0_svc+0x48/0x260
+[  208.971827]  el0t_64_sync_handler+0xa0/0xe4
+[  208.974640]  el0t_64_sync+0x198/0x19c
+[  209.899353] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  209.901295] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 304, name: sbpipe_test
+[  209.904890] preempt_count: 1, expected: 0
+[  209.924617] RCU nest depth: 0, expected: 0
+[  209.928691] INFO: lockdep is turned off.
+[  209.944045] CPU: 1 UID: 0 PID: 304 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  209.944932] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  209.960215] Hardware name: linux,dummy-virt (DT)
+[  209.960984] Call trace:
+[  209.961629]  show_stack+0x18/0x24 (C)
+[  209.969698]  dump_stack_lvl+0x70/0x98
+[  209.976325]  dump_stack+0x1c/0x28
+[  209.977624]  __might_resched+0x388/0x578
+[  209.981028]  __might_sleep+0x8c/0x18c
+[  209.984457]  __might_fault+0x5c/0x148
+[  209.985880]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  209.988935]  vfs_write+0x1d4/0xc74
+[  209.989670]  ksys_write+0x17c/0x1cc
+[  209.997156]  __arm64_sys_write+0x68/0xb4
+[  210.000849]  invoke_syscall.constprop.0+0x5c/0x280
+[  210.004514]  el0_svc_common.constprop.0+0xa0/0x240
+[  210.004555]  do_el0_svc+0x3c/0x60
+[  210.004597]  el0_svc+0x48/0x260
+[  210.005560]  el0t_64_sync_handler+0xa0/0xe4
+[  210.005614]  el0t_64_sync+0x198/0x19c
+[  210.994335] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  210.994443] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 302, name: sbpipe_test
+[  210.998444] preempt_count: 1, expected: 0
+[  211.000975] RCU nest depth: 0, expected: 0
+[  211.001053] INFO: lockdep is turned off.
+[  211.001879] CPU: 2 UID: 0 PID: 302 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  211.001950] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  211.002028] Hardware name: linux,dummy-virt (DT)
+[  211.002705] Call trace:
+[  211.002746]  show_stack+0x18/0x24 (C)
+[  211.002814]  dump_stack_lvl+0x70/0x98
+[  211.004785]  dump_stack+0x1c/0x28
+[  211.004865]  __might_resched+0x388/0x578
+[  211.004898]  __might_sleep+0x8c/0x18c
+[  211.004920]  __might_fault+0x5c/0x148
+[  211.005754]  sbpipe_read+0x334/0x720 [sbpipe]
+[  211.005839]  vfs_read+0x18c/0xab0
+[  211.011054]  ksys_read+0x17c/0x1cc
+[  211.020280]  __arm64_sys_read+0x68/0xb4
+[  211.027350]  invoke_syscall.constprop.0+0x5c/0x280
+[  211.028403]  el0_svc_common.constprop.0+0xa0/0x240
+[  211.048978]  do_el0_svc+0x3c/0x60
+[  211.054045]  el0_svc+0x48/0x260
+[  211.071887]  el0t_64_sync_handler+0xa0/0xe4
+[  211.080184]  el0t_64_sync+0x198/0x19c
+[  211.998387] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  211.998485] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 304, name: sbpipe_test
+[  211.998514] preempt_count: 1, expected: 0
+[  211.998530] RCU nest depth: 0, expected: 0
+[  211.998547] INFO: lockdep is turned off.
+[  211.998587] CPU: 2 UID: 0 PID: 304 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  211.999557] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  212.000498] Hardware name: linux,dummy-virt (DT)
+[  212.001368] Call trace:
+[  212.003185]  show_stack+0x18/0x24 (C)
+[  212.004115]  dump_stack_lvl+0x70/0x98
+[  212.016236]  dump_stack+0x1c/0x28
+[  212.019627]  __might_resched+0x388/0x578
+[  212.022284]  __might_sleep+0x8c/0x18c
+[  212.032738]  __might_fault+0x5c/0x148
+[  212.036245]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  212.043202]  vfs_write+0x1d4/0xc74
+[  212.048092]  ksys_write+0x17c/0x1cc
+[  212.048197]  __arm64_sys_write+0x68/0xb4
+[  212.048235]  invoke_syscall.constprop.0+0x5c/0x280
+[  212.048275]  el0_svc_common.constprop.0+0xa0/0x240
+[  212.048372]  do_el0_svc+0x3c/0x60
+[  212.048479]  el0_svc+0x48/0x260
+[  212.048585]  el0t_64_sync_handler+0xa0/0xe4
+[  212.048640]  el0t_64_sync+0x198/0x19c
+[  213.007761] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  213.009751] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 302, name: sbpipe_test
+[  213.011440] preempt_count: 1, expected: 0
+[  213.081664] RCU nest depth: 0, expected: 0
+[  213.082556] INFO: lockdep is turned off.
+[  213.083608] CPU: 0 UID: 0 PID: 302 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  213.086479] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  213.086539] Hardware name: linux,dummy-virt (DT)
+[  213.086634] Call trace:
+[  213.086662]  show_stack+0x18/0x24 (C)
+[  213.086741]  dump_stack_lvl+0x70/0x98
+[  213.086776]  dump_stack+0x1c/0x28
+[  213.086806]  __might_resched+0x388/0x578
+[  213.086838]  __might_sleep+0x8c/0x18c
+[  213.086866]  __might_fault+0x5c/0x148
+[  213.086901]  sbpipe_read+0x334/0x720 [sbpipe]
+[  213.086952]  vfs_read+0x18c/0xab0
+[  213.094445]  ksys_read+0x17c/0x1cc
+[  213.110835]  __arm64_sys_read+0x68/0xb4
+[  213.111048]  invoke_syscall.constprop.0+0x5c/0x280
+[  213.113521]  el0_svc_common.constprop.0+0xa0/0x240
+[  213.130767]  do_el0_svc+0x3c/0x60
+[  213.139487]  el0_svc+0x48/0x260
+[  213.139820]  el0t_64_sync_handler+0xa0/0xe4
+[  213.139976]  el0t_64_sync+0x198/0x19c
+[  214.026164] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  214.070890] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 304, name: sbpipe_test
+[  214.072102] preempt_count: 1, expected: 0
+[  214.076717] RCU nest depth: 0, expected: 0
+[  214.078986] INFO: lockdep is turned off.
+[  214.084686] CPU: 1 UID: 0 PID: 304 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  214.093669] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  214.096054] Hardware name: linux,dummy-virt (DT)
+[  214.105114] Call trace:
+[  214.108366]  show_stack+0x18/0x24 (C)
+[  214.116962]  dump_stack_lvl+0x70/0x98
+[  214.117086]  dump_stack+0x1c/0x28
+[  214.117245]  __might_resched+0x388/0x578
+[  214.117282]  __might_sleep+0x8c/0x18c
+[  214.117309]  __might_fault+0x5c/0x148
+[  214.117507]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  214.119930]  vfs_write+0x1d4/0xc74
+[  214.123109]  ksys_write+0x17c/0x1cc
+[  214.124847]  __arm64_sys_write+0x68/0xb4
+[  214.128091]  invoke_syscall.constprop.0+0x5c/0x280
+[  214.136342]  el0_svc_common.constprop.0+0xa0/0x240
+[  214.137878]  do_el0_svc+0x3c/0x60
+[  214.139435]  el0_svc+0x48/0x260
+[  214.139523]  el0t_64_sync_handler+0xa0/0xe4
+[  214.139554]  el0t_64_sync+0x198/0x19c
+[  215.039597] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  215.040640] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 304, name: sbpipe_test
+[  215.045437] preempt_count: 1, expected: 0
+[  215.083422] RCU nest depth: 0, expected: 0
+[  215.083491] INFO: lockdep is turned off.
+[  215.083535] CPU: 0 UID: 0 PID: 304 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  215.083580] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  215.083595] Hardware name: linux,dummy-virt (DT)
+[  215.083614] Call trace:
+[  215.083627]  show_stack+0x18/0x24 (C)
+[  215.083687]  dump_stack_lvl+0x70/0x98
+[  215.083713]  dump_stack+0x1c/0x28
+[  215.083737]  __might_resched+0x388/0x578
+[  215.083764]  __might_sleep+0x8c/0x18c
+[  215.083887]  __might_fault+0x5c/0x148
+[  215.085796]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  215.085893]  vfs_write+0x1d4/0xc74
+[  215.085924]  ksys_write+0x17c/0x1cc
+[  215.086871]  __arm64_sys_write+0x68/0xb4
+[  215.088612]  invoke_syscall.constprop.0+0x5c/0x280
+[  215.090236]  el0_svc_common.constprop.0+0xa0/0x240
+[  215.090304]  do_el0_svc+0x3c/0x60
+[  215.090331]  el0_svc+0x48/0x260
+[  215.090365]  el0t_64_sync_handler+0xa0/0xe4
+[  215.092006]  el0t_64_sync+0x198/0x19c
+[  216.068833] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  216.068937] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 302, name: sbpipe_test
+[  216.069037] preempt_count: 1, expected: 0
+[  216.103954] RCU nest depth: 0, expected: 0
+[  216.104068] INFO: lockdep is turned off.
+[  216.104143] CPU: 1 UID: 0 PID: 302 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  216.104209] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  216.104224] Hardware name: linux,dummy-virt (DT)
+[  216.104247] Call trace:
+[  216.104261]  show_stack+0x18/0x24 (C)
+[  216.109598]  dump_stack_lvl+0x70/0x98
+[  216.110768]  dump_stack+0x1c/0x28
+[  216.111801]  __might_resched+0x388/0x578
+[  216.117348]  __might_sleep+0x8c/0x18c
+[  216.119351]  __might_fault+0x5c/0x148
+[  216.121214]  sbpipe_read+0x334/0x720 [sbpipe]
+[  216.122278]  vfs_read+0x18c/0xab0
+[  216.123343]  ksys_read+0x17c/0x1cc
+[  216.124678]  __arm64_sys_read+0x68/0xb4
+[  216.127394]  invoke_syscall.constprop.0+0x5c/0x280
+[  216.128740]  el0_svc_common.constprop.0+0xa0/0x240
+[  216.130877]  do_el0_svc+0x3c/0x60
+[  216.137232]  el0_svc+0x48/0x260
+[  216.146623]  el0t_64_sync_handler+0xa0/0xe4
+[  216.149826]  el0t_64_sync+0x198/0x19c
+[  217.096361] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  217.098456] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 304, name: sbpipe_test
+[  217.114284] preempt_count: 1, expected: 0
+[  217.122309] RCU nest depth: 0, expected: 0
+[  217.122413] INFO: lockdep is turned off.
+[  217.124572] CPU: 0 UID: 0 PID: 304 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  217.124775] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  217.131361] Hardware name: linux,dummy-virt (DT)
+[  217.141543] Call trace:
+[  217.141573]  show_stack+0x18/0x24 (C)
+[  217.149772]  dump_stack_lvl+0x70/0x98
+[  217.155532]  dump_stack+0x1c/0x28
+[  217.155920]  __might_resched+0x388/0x578
+[  217.163947]  __might_sleep+0x8c/0x18c
+[  217.181193]  __might_fault+0x5c/0x148
+[  217.193245]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  217.193341]  vfs_write+0x1d4/0xc74
+[  217.196848]  ksys_write+0x17c/0x1cc
+[  217.202331]  __arm64_sys_write+0x68/0xb4
+[  217.220426]  invoke_syscall.constprop.0+0x5c/0x280
+[  217.222177]  el0_svc_common.constprop.0+0xa0/0x240
+[  217.225749]  do_el0_svc+0x3c/0x60
+[  217.226092]  el0_svc+0x48/0x260
+[  217.226173]  el0t_64_sync_handler+0xa0/0xe4
+[  217.226255]  el0t_64_sync+0x198/0x19c
+[  218.133304] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  218.177083] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 302, name: sbpipe_test
+[  218.177260] preempt_count: 1, expected: 0
+[  218.177297] RCU nest depth: 0, expected: 0
+[  218.177333] INFO: lockdep is turned off.
+[  218.177487] CPU: 2 UID: 0 PID: 302 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  218.177630] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  218.177660] Hardware name: linux,dummy-virt (DT)
+[  218.177749] Call trace:
+[  218.177816]  show_stack+0x18/0x24 (C)
+[  218.177917]  dump_stack_lvl+0x70/0x98
+[  218.189016]  dump_stack+0x1c/0x28
+[  218.202282]  __might_resched+0x388/0x578
+[  218.206488]  __might_sleep+0x8c/0x18c
+[  218.209967]  __might_fault+0x5c/0x148
+[  218.217069]  sbpipe_read+0x334/0x720 [sbpipe]
+[  218.221774]  vfs_read+0x18c/0xab0
+[  218.225144]  ksys_read+0x17c/0x1cc
+[  218.227789]  __arm64_sys_read+0x68/0xb4
+[  218.227960]  invoke_syscall.constprop.0+0x5c/0x280
+[  218.228234]  el0_svc_common.constprop.0+0xa0/0x240
+[  218.230656]  do_el0_svc+0x3c/0x60
+[  218.239730]  el0_svc+0x48/0x260
+[  218.247314]  el0t_64_sync_handler+0xa0/0xe4
+[  218.253677]  el0t_64_sync+0x198/0x19c
+[  256.358895] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  256.359223] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 318, name: sbpipe_test
+[  256.359295] preempt_count: 1, expected: 0
+[  256.359350] RCU nest depth: 0, expected: 0
+[  256.359424] INFO: lockdep is turned off.
+[  256.359470] CPU: 3 UID: 0 PID: 318 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  256.359514] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  256.361790] Hardware name: linux,dummy-virt (DT)
+[  256.368255] Call trace:
+[  256.370370]  show_stack+0x18/0x24 (C)
+[  256.376943]  dump_stack_lvl+0x70/0x98
+[  256.384529]  dump_stack+0x1c/0x28
+[  256.404923]  __might_resched+0x388/0x578
+[  256.425859]  __might_sleep+0x8c/0x18c
+[  256.449296]  __might_fault+0x5c/0x148
+[  256.452642]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  256.458857]  vfs_write+0x1d4/0xc74
+[  256.458924]  ksys_write+0x17c/0x1cc
+[  256.463710]  __arm64_sys_write+0x68/0xb4
+[  256.474374]  invoke_syscall.constprop.0+0x5c/0x280
+[  256.479088]  el0_svc_common.constprop.0+0xa0/0x240
+[  256.492034]  do_el0_svc+0x3c/0x60
+[  256.494383]  el0_svc+0x48/0x260
+[  256.501412]  el0t_64_sync_handler+0xa0/0xe4
+[  256.503337]  el0t_64_sync+0x198/0x19c
+[  257.430212] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  257.467434] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 321, name: sbpipe_test
+[  257.474379] preempt_count: 1, expected: 0
+[  257.511808] RCU nest depth: 0, expected: 0
+[  257.511948] INFO: lockdep is turned off.
+[  257.512042] CPU: 0 UID: 0 PID: 321 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  257.512146] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  257.512178] Hardware name: linux,dummy-virt (DT)
+[  257.512218] Call trace:
+[  257.512247]  show_stack+0x18/0x24 (C)
+[  257.514227]  dump_stack_lvl+0x70/0x98
+[  257.536907]  dump_stack+0x1c/0x28
+[  257.546259]  __might_resched+0x388/0x578
+[  257.549830]  __might_sleep+0x8c/0x18c
+[  257.550357]  __might_fault+0x5c/0x148
+[  257.550471]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  257.551663]  vfs_write+0x1d4/0xc74
+[  257.557724]  ksys_write+0x17c/0x1cc
+[  257.604521]  __arm64_sys_write+0x68/0xb4
+[  257.604714]  invoke_syscall.constprop.0+0x5c/0x280
+[  257.605255]  el0_svc_common.constprop.0+0xa0/0x240
+[  257.605313]  do_el0_svc+0x3c/0x60
+[  257.605346]  el0_svc+0x48/0x260
+[  257.605446]  el0t_64_sync_handler+0xa0/0xe4
+[  257.605491]  el0t_64_sync+0x198/0x19c
+[  258.448178] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  258.448357] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 322, name: sbpipe_test
+[  258.448422] preempt_count: 1, expected: 0
+[  258.448460] RCU nest depth: 0, expected: 0
+[  258.448613] INFO: lockdep is turned off.
+[  258.453905] CPU: 3 UID: 0 PID: 322 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  258.469755] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  258.489772] Hardware name: linux,dummy-virt (DT)
+[  258.489844] Call trace:
+[  258.490324]  show_stack+0x18/0x24 (C)
+[  258.490473]  dump_stack_lvl+0x70/0x98
+[  258.490526]  dump_stack+0x1c/0x28
+[  258.492603]  __might_resched+0x388/0x578
+[  258.535065]  __might_sleep+0x8c/0x18c
+[  258.535135]  __might_fault+0x5c/0x148
+[  258.535199]  sbpipe_read+0x334/0x720 [sbpipe]
+[  258.535286]  vfs_read+0x18c/0xab0
+[  258.535485]  ksys_read+0x17c/0x1cc
+[  258.535558]  __arm64_sys_read+0x68/0xb4
+[  258.535719]  invoke_syscall.constprop.0+0x5c/0x280
+[  258.535838]  el0_svc_common.constprop.0+0xa0/0x240
+[  258.535895]  do_el0_svc+0x3c/0x60
+[  258.535993]  el0_svc+0x48/0x260
+[  258.546101]  el0t_64_sync_handler+0xa0/0xe4
+[  258.556594]  el0t_64_sync+0x198/0x19c
+[  259.447541] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  259.449481] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 324, name: sbpipe_test
+[  259.529582] preempt_count: 1, expected: 0
+[  259.529657] RCU nest depth: 0, expected: 0
+[  259.529690] INFO: lockdep is turned off.
+[  259.529735] CPU: 3 UID: 0 PID: 324 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  259.529781] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  259.529796] Hardware name: linux,dummy-virt (DT)
+[  259.529814] Call trace:
+[  259.530664]  show_stack+0x18/0x24 (C)
+[  259.531745]  dump_stack_lvl+0x70/0x98
+[  259.532631]  dump_stack+0x1c/0x28
+[  259.533481]  __might_resched+0x388/0x578
+[  259.536265]  __might_sleep+0x8c/0x18c
+[  259.544694]  __might_fault+0x5c/0x148
+[  259.551228]  sbpipe_read+0x334/0x720 [sbpipe]
+[  259.560420]  vfs_read+0x18c/0xab0
+[  259.560460]  ksys_read+0x17c/0x1cc
+[  259.562948]  __arm64_sys_read+0x68/0xb4
+[  259.564713]  invoke_syscall.constprop.0+0x5c/0x280
+[  259.567989]  el0_svc_common.constprop.0+0xa0/0x240
+[  259.568079]  do_el0_svc+0x3c/0x60
+[  259.568105]  el0_svc+0x48/0x260
+[  259.568141]  el0t_64_sync_handler+0xa0/0xe4
+[  259.568302]  el0t_64_sync+0x198/0x19c
+[  260.464198] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  260.464298] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 324, name: sbpipe_test
+[  260.464328] preempt_count: 1, expected: 0
+[  260.464346] RCU nest depth: 0, expected: 0
+[  260.464363] INFO: lockdep is turned off.
+[  260.464400] CPU: 3 UID: 0 PID: 324 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  260.464441] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  260.465206] Hardware name: linux,dummy-virt (DT)
+[  260.466134] Call trace:
+[  260.476693]  show_stack+0x18/0x24 (C)
+[  260.480261]  dump_stack_lvl+0x70/0x98
+[  260.481088]  dump_stack+0x1c/0x28
+[  260.486488]  __might_resched+0x388/0x578
+[  260.494200]  __might_sleep+0x8c/0x18c
+[  260.496493]  __might_fault+0x5c/0x148
+[  260.496620]  sbpipe_read+0x334/0x720 [sbpipe]
+[  260.496743]  vfs_read+0x18c/0xab0
+[  260.498231]  ksys_read+0x17c/0x1cc
+[  260.501191]  __arm64_sys_read+0x68/0xb4
+[  260.504588]  invoke_syscall.constprop.0+0x5c/0x280
+[  260.504645]  el0_svc_common.constprop.0+0xa0/0x240
+[  260.507556]  do_el0_svc+0x3c/0x60
+[  260.512308]  el0_svc+0x48/0x260
+[  260.522591]  el0t_64_sync_handler+0xa0/0xe4
+[  260.529296]  el0t_64_sync+0x198/0x19c
+[  261.503603] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  261.503713] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 324, name: sbpipe_test
+[  261.503750] preempt_count: 1, expected: 0
+[  261.503770] RCU nest depth: 0, expected: 0
+[  261.504724] INFO: lockdep is turned off.
+[  261.506677] CPU: 2 UID: 0 PID: 324 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  261.506812] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  261.506837] Hardware name: linux,dummy-virt (DT)
+[  261.509399] Call trace:
+[  261.511781]  show_stack+0x18/0x24 (C)
+[  261.512727]  dump_stack_lvl+0x70/0x98
+[  261.513613]  dump_stack+0x1c/0x28
+[  261.514431]  __might_resched+0x388/0x578
+[  261.516091]  __might_sleep+0x8c/0x18c
+[  261.516160]  __might_fault+0x5c/0x148
+[  261.516195]  sbpipe_read+0x334/0x720 [sbpipe]
+[  261.517906]  vfs_read+0x18c/0xab0
+[  261.518001]  ksys_read+0x17c/0x1cc
+[  261.518042]  __arm64_sys_read+0x68/0xb4
+[  261.518068]  invoke_syscall.constprop.0+0x5c/0x280
+[  261.519768]  el0_svc_common.constprop.0+0xa0/0x240
+[  261.521444]  do_el0_svc+0x3c/0x60
+[  261.522244]  el0_svc+0x48/0x260
+[  261.525591]  el0t_64_sync_handler+0xa0/0xe4
+[  261.527780]  el0t_64_sync+0x198/0x19c
+[  262.611496] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  262.612620] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 319, name: sbpipe_test
+[  262.620605] preempt_count: 1, expected: 0
+[  262.675976] RCU nest depth: 0, expected: 0
+[  262.678958] INFO: lockdep is turned off.
+[  262.681238] CPU: 3 UID: 0 PID: 319 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  262.681346] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  262.684023] Hardware name: linux,dummy-virt (DT)
+[  262.687640] Call trace:
+[  262.687770]  show_stack+0x18/0x24 (C)
+[  262.687983]  dump_stack_lvl+0x70/0x98
+[  262.688048]  dump_stack+0x1c/0x28
+[  262.688085]  __might_resched+0x388/0x578
+[  262.689296]  __might_sleep+0x8c/0x18c
+[  262.690311]  __might_fault+0x5c/0x148
+[  262.694175]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  262.695179]  vfs_write+0x1d4/0xc74
+[  262.697123]  ksys_write+0x17c/0x1cc
+[  262.697207]  __arm64_sys_write+0x68/0xb4
+[  262.697239]  invoke_syscall.constprop.0+0x5c/0x280
+[  262.701864]  el0_svc_common.constprop.0+0xa0/0x240
+[  262.708073]  do_el0_svc+0x3c/0x60
+[  262.711026]  el0_svc+0x48/0x260
+[  262.720056]  el0t_64_sync_handler+0xa0/0xe4
+[  262.720200]  el0t_64_sync+0x198/0x19c
+[  263.647026] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  263.647169] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 320, name: sbpipe_test
+[  263.647319] preempt_count: 1, expected: 0
+[  263.647366] RCU nest depth: 0, expected: 0
+[  263.647399] INFO: lockdep is turned off.
+[  263.648767] CPU: 3 UID: 0 PID: 320 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  263.650828] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  263.651805] Hardware name: linux,dummy-virt (DT)
+[  263.657508] Call trace:
+[  263.661004]  show_stack+0x18/0x24 (C)
+[  263.665613]  dump_stack_lvl+0x70/0x98
+[  263.668302]  dump_stack+0x1c/0x28
+[  263.670907]  __might_resched+0x388/0x578
+[  263.670996]  __might_sleep+0x8c/0x18c
+[  263.672068]  __might_fault+0x5c/0x148
+[  263.674599]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  263.674709]  vfs_write+0x1d4/0xc74
+[  263.679814]  ksys_write+0x17c/0x1cc
+[  263.679885]  __arm64_sys_write+0x68/0xb4
+[  263.683766]  invoke_syscall.constprop.0+0x5c/0x280
+[  263.683879]  el0_svc_common.constprop.0+0xa0/0x240
+[  263.694978]  do_el0_svc+0x3c/0x60
+[  263.695122]  el0_svc+0x48/0x260
+[  263.700444]  el0t_64_sync_handler+0xa0/0xe4
+[  263.706953]  el0t_64_sync+0x198/0x19c
+[  264.668636] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  264.670581] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 322, name: sbpipe_test
+[  264.671646] preempt_count: 1, expected: 0
+[  264.707089] RCU nest depth: 0, expected: 0
+[  264.707188] INFO: lockdep is turned off.
+[  264.707250] CPU: 0 UID: 0 PID: 322 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  264.708266] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  264.709901] Hardware name: linux,dummy-virt (DT)
+[  264.709952] Call trace:
+[  264.717069]  show_stack+0x18/0x24 (C)
+[  264.717987]  dump_stack_lvl+0x70/0x98
+[  264.719667]  dump_stack+0x1c/0x28
+[  264.719802]  __might_resched+0x388/0x578
+[  264.720696]  __might_sleep+0x8c/0x18c
+[  264.720811]  __might_fault+0x5c/0x148
+[  264.722533]  sbpipe_read+0x334/0x720 [sbpipe]
+[  264.729919]  vfs_read+0x18c/0xab0
+[  264.739977]  ksys_read+0x17c/0x1cc
+[  264.744172]  __arm64_sys_read+0x68/0xb4
+[  264.748171]  invoke_syscall.constprop.0+0x5c/0x280
+[  264.748249]  el0_svc_common.constprop.0+0xa0/0x240
+[  264.748364]  do_el0_svc+0x3c/0x60
+[  264.748412]  el0_svc+0x48/0x260
+[  264.751003]  el0t_64_sync_handler+0xa0/0xe4
+[  264.752728]  el0t_64_sync+0x198/0x19c
+[  265.687057] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  265.688109] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 318, name: sbpipe_test
+[  265.688926] preempt_count: 1, expected: 0
+[  265.728564] RCU nest depth: 0, expected: 0
+[  265.728668] INFO: lockdep is turned off.
+[  265.730505] CPU: 0 UID: 0 PID: 318 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  265.736277] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  265.739665] Hardware name: linux,dummy-virt (DT)
+[  265.743046] Call trace:
+[  265.744781]  show_stack+0x18/0x24 (C)
+[  265.747394]  dump_stack_lvl+0x70/0x98
+[  265.749155]  dump_stack+0x1c/0x28
+[  265.751058]  __might_resched+0x388/0x578
+[  265.753871]  __might_sleep+0x8c/0x18c
+[  265.756988]  __might_fault+0x5c/0x148
+[  265.768049]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  265.768561]  vfs_write+0x1d4/0xc74
+[  265.768663]  ksys_write+0x17c/0x1cc
+[  265.768691]  __arm64_sys_write+0x68/0xb4
+[  265.768717]  invoke_syscall.constprop.0+0x5c/0x280
+[  265.768748]  el0_svc_common.constprop.0+0xa0/0x240
+[  265.768776]  do_el0_svc+0x3c/0x60
+[  265.776578]  el0_svc+0x48/0x260
+[  265.805400]  el0t_64_sync_handler+0xa0/0xe4
+[  265.810919]  el0t_64_sync+0x198/0x19c
+[  266.692640] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  266.693539] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 322, name: sbpipe_test
+[  266.694266] preempt_count: 1, expected: 0
+[  266.729630] RCU nest depth: 0, expected: 0
+[  266.735733] INFO: lockdep is turned off.
+[  266.776929] CPU: 0 UID: 0 PID: 322 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  266.782164] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  266.785149] Hardware name: linux,dummy-virt (DT)
+[  266.795177] Call trace:
+[  266.796033]  show_stack+0x18/0x24 (C)
+[  266.800218]  dump_stack_lvl+0x70/0x98
+[  266.800348]  dump_stack+0x1c/0x28
+[  266.800553]  __might_resched+0x388/0x578
+[  266.800590]  __might_sleep+0x8c/0x18c
+[  266.800617]  __might_fault+0x5c/0x148
+[  266.800646]  sbpipe_read+0x334/0x720 [sbpipe]
+[  266.800703]  vfs_read+0x18c/0xab0
+[  266.800730]  ksys_read+0x17c/0x1cc
+[  266.800755]  __arm64_sys_read+0x68/0xb4
+[  266.800778]  invoke_syscall.constprop.0+0x5c/0x280
+[  266.804964]  el0_svc_common.constprop.0+0xa0/0x240
+[  266.814321]  do_el0_svc+0x3c/0x60
+[  266.817062]  el0_svc+0x48/0x260
+[  266.823558]  el0t_64_sync_handler+0xa0/0xe4
+[  266.835656]  el0t_64_sync+0x198/0x19c
+[  267.717403] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  267.720634] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 320, name: sbpipe_test
+[  267.748529] preempt_count: 1, expected: 0
+[  267.748587] RCU nest depth: 0, expected: 0
+[  267.748651] INFO: lockdep is turned off.
+[  267.748725] CPU: 0 UID: 0 PID: 320 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  267.749426] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  267.750328] Hardware name: linux,dummy-virt (DT)
+[  267.752866] Call trace:
+[  267.770257]  show_stack+0x18/0x24 (C)
+[  267.778346]  dump_stack_lvl+0x70/0x98
+[  267.794291]  dump_stack+0x1c/0x28
+[  267.797277]  __might_resched+0x388/0x578
+[  267.800621]  __might_sleep+0x8c/0x18c
+[  267.804307]  __might_fault+0x5c/0x148
+[  267.807815]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  267.810207]  vfs_write+0x1d4/0xc74
+[  267.813263]  ksys_write+0x17c/0x1cc
+[  267.816121]  __arm64_sys_write+0x68/0xb4
+[  267.822932]  invoke_syscall.constprop.0+0x5c/0x280
+[  267.823188]  el0_svc_common.constprop.0+0xa0/0x240
+[  267.823226]  do_el0_svc+0x3c/0x60
+[  267.823256]  el0_svc+0x48/0x260
+[  267.823288]  el0t_64_sync_handler+0xa0/0xe4
+[  267.823317]  el0t_64_sync+0x198/0x19c
+[  268.719966] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  268.720066] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 318, name: sbpipe_test
+[  268.720097] preempt_count: 1, expected: 0
+[  268.720115] RCU nest depth: 0, expected: 0
+[  268.720132] INFO: lockdep is turned off.
+[  268.720169] CPU: 0 UID: 0 PID: 318 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  268.720913] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  268.721589] Hardware name: linux,dummy-virt (DT)
+[  268.726243] Call trace:
+[  268.727864]  show_stack+0x18/0x24 (C)
+[  268.729544]  dump_stack_lvl+0x70/0x98
+[  268.729648]  dump_stack+0x1c/0x28
+[  268.729677]  __might_resched+0x388/0x578
+[  268.732115]  __might_sleep+0x8c/0x18c
+[  268.733845]  __might_fault+0x5c/0x148
+[  268.742687]  sbpipe_write+0x384/0x6c0 [sbpipe]
+[  268.742813]  vfs_write+0x1d4/0xc74
+[  268.742854]  ksys_write+0x17c/0x1cc
+[  268.742894]  __arm64_sys_write+0x68/0xb4
+[  268.743995]  invoke_syscall.constprop.0+0x5c/0x280
+[  268.747096]  el0_svc_common.constprop.0+0xa0/0x240
+[  268.749025]  do_el0_svc+0x3c/0x60
+[  268.750040]  el0_svc+0x48/0x260
+[  268.751000]  el0t_64_sync_handler+0xa0/0xe4
+[  268.754341]  el0t_64_sync+0x198/0x19c
+[  269.754068] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  269.757756] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 324, name: sbpipe_test
+[  269.798469] preempt_count: 1, expected: 0
+[  269.808738] RCU nest depth: 0, expected: 0
+[  269.830720] INFO: lockdep is turned off.
+[  269.832455] CPU: 2 UID: 0 PID: 324 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  269.833405] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  269.834597] Hardware name: linux,dummy-virt (DT)
+[  269.842884] Call trace:
+[  269.842981]  show_stack+0x18/0x24 (C)
+[  269.843058]  dump_stack_lvl+0x70/0x98
+[  269.843091]  dump_stack+0x1c/0x28
+[  269.843128]  __might_resched+0x388/0x578
+[  269.843159]  __might_sleep+0x8c/0x18c
+[  269.843183]  __might_fault+0x5c/0x148
+[  269.843211]  sbpipe_read+0x334/0x720 [sbpipe]
+[  269.843256]  vfs_read+0x18c/0xab0
+[  269.843282]  ksys_read+0x17c/0x1cc
+[  269.843305]  __arm64_sys_read+0x68/0xb4
+[  269.843349]  invoke_syscall.constprop.0+0x5c/0x280
+[  269.845758]  el0_svc_common.constprop.0+0xa0/0x240
+[  269.849443]  do_el0_svc+0x3c/0x60
+[  269.852937]  el0_svc+0x48/0x260
+[  269.863329]  el0t_64_sync_handler+0xa0/0xe4
+[  269.864480]  el0t_64_sync+0x198/0x19c
+[  270.867047] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  270.867934] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 320, name: sbpipe_test
+[  270.868636] preempt_count: 1, expected: 0
+[  270.869441] RCU nest depth: 0, expected: 0
+[  270.871092] INFO: lockdep is turned off.
+[  270.989168] CPU: 3 UID: 0 PID: 320 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  270.990156] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  270.991034] Hardware name: linux,dummy-virt (DT)
+[  270.996807] Call trace:
+[  270.996865]  show_stack+0x18/0x24 (C)
+[  270.998370]  dump_stack_lvl+0x70/0x98
+[  270.998435]  dump_stack+0x1c/0x28
+[  270.998462]  __might_resched+0x388/0x578
+[  270.998491]  __might_sleep+0x8c/0x18c
+[  270.998517]  __might_fault+0x5c/0x148
+[  270.998588]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  271.009755]  vfs_write+0x1d4/0xc74
+[  271.012317]  ksys_write+0x17c/0x1cc
+[  271.016721]  __arm64_sys_write+0x68/0xb4
+[  271.025250]  invoke_syscall.constprop.0+0x5c/0x280
+[  271.025314]  el0_svc_common.constprop.0+0xa0/0x240
+[  271.038461]  do_el0_svc+0x3c/0x60
+[  271.040310]  el0_svc+0x48/0x260
+[  271.040382]  el0t_64_sync_handler+0xa0/0xe4
+[  271.040412]  el0t_64_sync+0x198/0x19c
+[  271.875200] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  271.875300] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 325, name: sbpipe_test
+[  271.875330] preempt_count: 1, expected: 0
+[  271.879623] RCU nest depth: 0, expected: 0
+[  271.920668] INFO: lockdep is turned off.
+[  271.927483] CPU: 2 UID: 0 PID: 325 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  271.927645] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  271.929680] Hardware name: linux,dummy-virt (DT)
+[  271.934293] Call trace:
+[  271.934389]  show_stack+0x18/0x24 (C)
+[  271.938255]  dump_stack_lvl+0x70/0x98
+[  271.942210]  dump_stack+0x1c/0x28
+[  271.948887]  __might_resched+0x388/0x578
+[  271.952053]  __might_sleep+0x8c/0x18c
+[  271.954095]  __might_fault+0x5c/0x148
+[  271.958210]  sbpipe_read+0x334/0x720 [sbpipe]
+[  271.961337]  vfs_read+0x18c/0xab0
+[  271.963651]  ksys_read+0x17c/0x1cc
+[  271.963701]  __arm64_sys_read+0x68/0xb4
+[  271.963729]  invoke_syscall.constprop.0+0x5c/0x280
+[  271.963847]  el0_svc_common.constprop.0+0xa0/0x240
+[  271.963902]  do_el0_svc+0x3c/0x60
+[  271.963930]  el0_svc+0x48/0x260
+[  271.964935]  el0t_64_sync_handler+0xa0/0xe4
+[  271.973721]  el0t_64_sync+0x198/0x19c
+[  272.892702] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  272.902700] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 321, name: sbpipe_test
+[  272.947101] preempt_count: 1, expected: 0
+[  272.948259] RCU nest depth: 0, expected: 0
+[  272.949216] INFO: lockdep is turned off.
+[  272.997606] CPU: 0 UID: 0 PID: 321 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  272.997725] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  272.997743] Hardware name: linux,dummy-virt (DT)
+[  272.997764] Call trace:
+[  272.997780]  show_stack+0x18/0x24 (C)
+[  272.997848]  dump_stack_lvl+0x70/0x98
+[  272.997876]  dump_stack+0x1c/0x28
+[  272.999809]  __might_resched+0x388/0x578
+[  273.000864]  __might_sleep+0x8c/0x18c
+[  273.002363]  __might_fault+0x5c/0x148
+[  273.002530]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  273.008228]  vfs_write+0x1d4/0xc74
+[  273.011742]  ksys_write+0x17c/0x1cc
+[  273.017327]  __arm64_sys_write+0x68/0xb4
+[  273.018168]  invoke_syscall.constprop.0+0x5c/0x280
+[  273.018265]  el0_svc_common.constprop.0+0xa0/0x240
+[  273.028844]  do_el0_svc+0x3c/0x60
+[  273.030009]  el0_svc+0x48/0x260
+[  273.033429]  el0t_64_sync_handler+0xa0/0xe4
+[  273.034828]  el0t_64_sync+0x198/0x19c
+[  273.949155] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  273.949330] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 319, name: sbpipe_test
+[  273.949436] preempt_count: 1, expected: 0
+[  273.949528] RCU nest depth: 0, expected: 0
+[  273.949561] INFO: lockdep is turned off.
+[  273.950862] CPU: 0 UID: 0 PID: 319 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  273.951764] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  273.953392] Hardware name: linux,dummy-virt (DT)
+[  273.954313] Call trace:
+[  273.954367]  show_stack+0x18/0x24 (C)
+[  273.962293]  dump_stack_lvl+0x70/0x98
+[  273.964827]  dump_stack+0x1c/0x28
+[  273.969182]  __might_resched+0x388/0x578
+[  273.971798]  __might_sleep+0x8c/0x18c
+[  273.971895]  __might_fault+0x5c/0x148
+[  273.973342]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  273.977892]  vfs_write+0x1d4/0xc74
+[  273.985053]  ksys_write+0x17c/0x1cc
+[  273.992043]  __arm64_sys_write+0x68/0xb4
+[  273.992145]  invoke_syscall.constprop.0+0x5c/0x280
+[  273.992348]  el0_svc_common.constprop.0+0xa0/0x240
+[  273.992493]  do_el0_svc+0x3c/0x60
+[  273.993735]  el0_svc+0x48/0x260
+[  273.997311]  el0t_64_sync_handler+0xa0/0xe4
+[  273.997471]  el0t_64_sync+0x198/0x19c
+[  274.995655] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  274.995756] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 318, name: sbpipe_test
+[  274.995786] preempt_count: 1, expected: 0
+[  274.995810] RCU nest depth: 0, expected: 0
+[  274.995838] INFO: lockdep is turned off.
+[  274.995893] CPU: 0 UID: 0 PID: 318 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  274.995957] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  274.995980] Hardware name: linux,dummy-virt (DT)
+[  274.996009] Call trace:
+[  274.996030]  show_stack+0x18/0x24 (C)
+[  274.996125]  dump_stack_lvl+0x70/0x98
+[  274.996175]  dump_stack+0x1c/0x28
+[  274.996220]  __might_resched+0x388/0x578
+[  275.008571]  __might_sleep+0x8c/0x18c
+[  275.018184]  __might_fault+0x5c/0x148
+[  275.040417]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  275.054102]  vfs_write+0x1d4/0xc74
+[  275.062819]  ksys_write+0x17c/0x1cc
+[  275.065144]  __arm64_sys_write+0x68/0xb4
+[  275.072814]  invoke_syscall.constprop.0+0x5c/0x280
+[  275.088259]  el0_svc_common.constprop.0+0xa0/0x240
+[  275.114368]  do_el0_svc+0x3c/0x60
+[  275.117963]  el0_svc+0x48/0x260
+[  275.121789]  el0t_64_sync_handler+0xa0/0xe4
+[  275.126363]  el0t_64_sync+0x198/0x19c
+[  276.030989] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  276.032086] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 320, name: sbpipe_test
+[  276.033805] preempt_count: 1, expected: 0
+[  276.099379] RCU nest depth: 0, expected: 0
+[  276.099464] INFO: lockdep is turned off.
+[  276.100392] CPU: 0 UID: 0 PID: 320 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  276.101037] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  276.110524] Hardware name: linux,dummy-virt (DT)
+[  276.123632] Call trace:
+[  276.126749]  show_stack+0x18/0x24 (C)
+[  276.128937]  dump_stack_lvl+0x70/0x98
+[  276.143157]  dump_stack+0x1c/0x28
+[  276.145679]  __might_resched+0x388/0x578
+[  276.145904]  __might_sleep+0x8c/0x18c
+[  276.146184]  __might_fault+0x5c/0x148
+[  276.146284]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  276.146382]  vfs_write+0x1d4/0xc74
+[  276.146440]  ksys_write+0x17c/0x1cc
+[  276.149061]  __arm64_sys_write+0x68/0xb4
+[  276.150771]  invoke_syscall.constprop.0+0x5c/0x280
+[  276.156603]  el0_svc_common.constprop.0+0xa0/0x240
+[  276.159804]  do_el0_svc+0x3c/0x60
+[  276.162353]  el0_svc+0x48/0x260
+[  276.164103]  el0t_64_sync_handler+0xa0/0xe4
+[  276.164174]  el0t_64_sync+0x198/0x19c
+[  277.059702] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  277.060736] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 325, name: sbpipe_test
+[  277.064916] preempt_count: 1, expected: 0
+[  277.068055] RCU nest depth: 0, expected: 0
+[  277.069942] INFO: lockdep is turned off.
+[  277.083916] CPU: 3 UID: 0 PID: 325 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  277.083992] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  277.084009] Hardware name: linux,dummy-virt (DT)
+[  277.084029] Call trace:
+[  277.084042]  show_stack+0x18/0x24 (C)
+[  277.084103]  dump_stack_lvl+0x70/0x98
+[  277.086053]  dump_stack+0x1c/0x28
+[  277.086185]  __might_resched+0x388/0x578
+[  277.108668]  __might_sleep+0x8c/0x18c
+[  277.111960]  __might_fault+0x5c/0x148
+[  277.118640]  sbpipe_read+0x334/0x720 [sbpipe]
+[  277.123637]  vfs_read+0x18c/0xab0
+[  277.123908]  ksys_read+0x17c/0x1cc
+[  277.134200]  __arm64_sys_read+0x68/0xb4
+[  277.139043]  invoke_syscall.constprop.0+0x5c/0x280
+[  277.139135]  el0_svc_common.constprop.0+0xa0/0x240
+[  277.141164]  do_el0_svc+0x3c/0x60
+[  277.148488]  el0_svc+0x48/0x260
+[  277.154335]  el0t_64_sync_handler+0xa0/0xe4
+[  277.163050]  el0t_64_sync+0x198/0x19c
+[  278.061615] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  278.062559] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 320, name: sbpipe_test
+[  278.077191] preempt_count: 1, expected: 0
+[  278.101357] RCU nest depth: 0, expected: 0
+[  278.102290] INFO: lockdep is turned off.
+[  278.134986] CPU: 3 UID: 0 PID: 320 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  278.137716] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  278.141181] Hardware name: linux,dummy-virt (DT)
+[  278.145919] Call trace:
+[  278.151044]  show_stack+0x18/0x24 (C)
+[  278.164444]  dump_stack_lvl+0x70/0x98
+[  278.171188]  dump_stack+0x1c/0x28
+[  278.171444]  __might_resched+0x388/0x578
+[  278.171541]  __might_sleep+0x8c/0x18c
+[  278.171580]  __might_fault+0x5c/0x148
+[  278.171618]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  278.171673]  vfs_write+0x1d4/0xc74
+[  278.174287]  ksys_write+0x17c/0x1cc
+[  278.174396]  __arm64_sys_write+0x68/0xb4
+[  278.174433]  invoke_syscall.constprop.0+0x5c/0x280
+[  278.191417]  el0_svc_common.constprop.0+0xa0/0x240
+[  278.194393]  do_el0_svc+0x3c/0x60
+[  278.206977]  el0_svc+0x48/0x260
+[  278.210501]  el0t_64_sync_handler+0xa0/0xe4
+[  278.210543]  el0t_64_sync+0x198/0x19c
+[  279.060322] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  279.062340] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 319, name: sbpipe_test
+[  279.172252] preempt_count: 1, expected: 0
+[  279.173320] RCU nest depth: 0, expected: 0
+[  279.174313] INFO: lockdep is turned off.
+[  279.175973] CPU: 2 UID: 0 PID: 319 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  279.179311] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  279.181110] Hardware name: linux,dummy-virt (DT)
+[  279.185735] Call trace:
+[  279.198279]  show_stack+0x18/0x24 (C)
+[  279.206030]  dump_stack_lvl+0x70/0x98
+[  279.209681]  dump_stack+0x1c/0x28
+[  279.220570]  __might_resched+0x388/0x578
+[  279.220702]  __might_sleep+0x8c/0x18c
+[  279.220753]  __might_fault+0x5c/0x148
+[  279.220787]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  279.220833]  vfs_write+0x1d4/0xc74
+[  279.220861]  ksys_write+0x17c/0x1cc
+[  279.220900]  __arm64_sys_write+0x68/0xb4
+[  279.221022]  invoke_syscall.constprop.0+0x5c/0x280
+[  279.225313]  el0_svc_common.constprop.0+0xa0/0x240
+[  279.229512]  do_el0_svc+0x3c/0x60
+[  279.243345]  el0_svc+0x48/0x260
+[  279.248010]  el0t_64_sync_handler+0xa0/0xe4
+[  279.260537]  el0t_64_sync+0x198/0x19c
+[  280.122731] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  280.128271] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 319, name: sbpipe_test
+[  280.174677] preempt_count: 1, expected: 0
+[  280.176467] RCU nest depth: 0, expected: 0
+[  280.179263] INFO: lockdep is turned off.
+[  280.180854] CPU: 2 UID: 0 PID: 319 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  280.180943] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  280.181070] Hardware name: linux,dummy-virt (DT)
+[  280.181157] Call trace:
+[  280.181191]  show_stack+0x18/0x24 (C)
+[  280.181259]  dump_stack_lvl+0x70/0x98
+[  280.181289]  dump_stack+0x1c/0x28
+[  280.181314]  __might_resched+0x388/0x578
+[  280.182124]  __might_sleep+0x8c/0x18c
+[  280.182846]  __might_fault+0x5c/0x148
+[  280.183540]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  280.184198]  vfs_write+0x1d4/0xc74
+[  280.186556]  ksys_write+0x17c/0x1cc
+[  280.187401]  __arm64_sys_write+0x68/0xb4
+[  280.189706]  invoke_syscall.constprop.0+0x5c/0x280
+[  280.190419]  el0_svc_common.constprop.0+0xa0/0x240
+[  280.191879]  do_el0_svc+0x3c/0x60
+[  280.193377]  el0_svc+0x48/0x260
+[  280.195782]  el0t_64_sync_handler+0xa0/0xe4
+[  280.200522]  el0t_64_sync+0x198/0x19c
+[  281.111348] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  281.111460] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 322, name: sbpipe_test
+[  281.111499] preempt_count: 1, expected: 0
+[  281.112370] RCU nest depth: 0, expected: 0
+[  281.115706] INFO: lockdep is turned off.
+[  281.122219] CPU: 3 UID: 0 PID: 322 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  281.122292] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  281.122307] Hardware name: linux,dummy-virt (DT)
+[  281.123152] Call trace:
+[  281.124719]  show_stack+0x18/0x24 (C)
+[  281.124830]  dump_stack_lvl+0x70/0x98
+[  281.125683]  dump_stack+0x1c/0x28
+[  281.125770]  __might_resched+0x388/0x578
+[  281.133899]  __might_sleep+0x8c/0x18c
+[  281.135765]  __might_fault+0x5c/0x148
+[  281.135828]  sbpipe_read+0x334/0x720 [sbpipe]
+[  281.135941]  vfs_read+0x18c/0xab0
+[  281.145488]  ksys_read+0x17c/0x1cc
+[  281.149170]  __arm64_sys_read+0x68/0xb4
+[  281.155458]  invoke_syscall.constprop.0+0x5c/0x280
+[  281.156211]  el0_svc_common.constprop.0+0xa0/0x240
+[  281.156258]  do_el0_svc+0x3c/0x60
+[  281.159382]  el0_svc+0x48/0x260
+[  281.159464]  el0t_64_sync_handler+0xa0/0xe4
+[  281.159495]  el0t_64_sync+0x198/0x19c
+[  282.135674] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  282.135778] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 319, name: sbpipe_test
+[  282.135810] preempt_count: 1, expected: 0
+[  282.135828] RCU nest depth: 0, expected: 0
+[  282.137865] INFO: lockdep is turned off.
+[  282.141064] CPU: 0 UID: 0 PID: 319 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  282.150376] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  282.153572] Hardware name: linux,dummy-virt (DT)
+[  282.173359] Call trace:
+[  282.175024]  show_stack+0x18/0x24 (C)
+[  282.176981]  dump_stack_lvl+0x70/0x98
+[  282.184096]  dump_stack+0x1c/0x28
+[  282.184427]  __might_resched+0x388/0x578
+[  282.184499]  __might_sleep+0x8c/0x18c
+[  282.184600]  __might_fault+0x5c/0x148
+[  282.184665]  sbpipe_write+0x384/0x6c0 [sbpipe]
+[  282.188382]  vfs_write+0x1d4/0xc74
+[  282.196592]  ksys_write+0x17c/0x1cc
+[  282.203532]  __arm64_sys_write+0x68/0xb4
+[  282.208207]  invoke_syscall.constprop.0+0x5c/0x280
+[  282.215213]  el0_svc_common.constprop.0+0xa0/0x240
+[  282.216179]  do_el0_svc+0x3c/0x60
+[  282.218616]  el0_svc+0x48/0x260
+[  282.219955]  el0t_64_sync_handler+0xa0/0xe4
+[  282.220018]  el0t_64_sync+0x198/0x19c
+[  283.206008] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  283.215933] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 319, name: sbpipe_test
+[  283.217121] preempt_count: 1, expected: 0
+[  283.219720] RCU nest depth: 0, expected: 0
+[  283.219765] INFO: lockdep is turned off.
+[  283.219811] CPU: 0 UID: 0 PID: 319 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  283.219858] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  283.219875] Hardware name: linux,dummy-virt (DT)
+[  283.219895] Call trace:
+[  283.219910]  show_stack+0x18/0x24 (C)
+[  283.224489]  dump_stack_lvl+0x70/0x98
+[  283.259009]  dump_stack+0x1c/0x28
+[  283.259287]  __might_resched+0x388/0x578
+[  283.259401]  __might_sleep+0x8c/0x18c
+[  283.259432]  __might_fault+0x5c/0x148
+[  283.259514]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  283.259580]  vfs_write+0x1d4/0xc74
+[  283.259615]  ksys_write+0x17c/0x1cc
+[  283.274677]  __arm64_sys_write+0x68/0xb4
+[  283.275739]  invoke_syscall.constprop.0+0x5c/0x280
+[  283.275840]  el0_svc_common.constprop.0+0xa0/0x240
+[  283.281978]  do_el0_svc+0x3c/0x60
+[  283.290061]  el0_svc+0x48/0x260
+[  283.297797]  el0t_64_sync_handler+0xa0/0xe4
+[  283.298110]  el0t_64_sync+0x198/0x19c
+[  284.315902] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  284.316062] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 320, name: sbpipe_test
+[  284.316105] preempt_count: 1, expected: 0
+[  284.316129] RCU nest depth: 0, expected: 0
+[  284.316156] INFO: lockdep is turned off.
+[  284.318258] CPU: 2 UID: 0 PID: 320 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  284.319212] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  284.320056] Hardware name: linux,dummy-virt (DT)
+[  284.322945] Call trace:
+[  284.323012]  show_stack+0x18/0x24 (C)
+[  284.324811]  dump_stack_lvl+0x70/0x98
+[  284.325773]  dump_stack+0x1c/0x28
+[  284.327464]  __might_resched+0x388/0x578
+[  284.328408]  __might_sleep+0x8c/0x18c
+[  284.329419]  __might_fault+0x5c/0x148
+[  284.333784]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  284.334491]  vfs_write+0x1d4/0xc74
+[  284.335908]  ksys_write+0x17c/0x1cc
+[  284.338710]  __arm64_sys_write+0x68/0xb4
+[  284.340346]  invoke_syscall.constprop.0+0x5c/0x280
+[  284.353329]  el0_svc_common.constprop.0+0xa0/0x240
+[  284.354194]  do_el0_svc+0x3c/0x60
+[  284.354293]  el0_svc+0x48/0x260
+[  284.359190]  el0t_64_sync_handler+0xa0/0xe4
+[  284.361840]  el0t_64_sync+0x198/0x19c
+[  285.340922] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  285.369651] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 320, name: sbpipe_test
+[  285.401675] preempt_count: 1, expected: 0
+[  285.401731] RCU nest depth: 0, expected: 0
+[  285.401755] INFO: lockdep is turned off.
+[  285.404687] CPU: 2 UID: 0 PID: 320 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  285.404816] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  285.406488] Hardware name: linux,dummy-virt (DT)
+[  285.414776] Call trace:
+[  285.419024]  show_stack+0x18/0x24 (C)
+[  285.435512]  dump_stack_lvl+0x70/0x98
+[  285.466158]  dump_stack+0x1c/0x28
+[  285.476153]  __might_resched+0x388/0x578
+[  285.476340]  __might_sleep+0x8c/0x18c
+[  285.476393]  __might_fault+0x5c/0x148
+[  285.476441]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  285.476512]  vfs_write+0x1d4/0xc74
+[  285.476564]  ksys_write+0x17c/0x1cc
+[  285.476605]  __arm64_sys_write+0x68/0xb4
+[  285.476643]  invoke_syscall.constprop.0+0x5c/0x280
+[  285.476686]  el0_svc_common.constprop.0+0xa0/0x240
+[  285.476726]  do_el0_svc+0x3c/0x60
+[  285.476767]  el0_svc+0x48/0x260
+[  285.482058]  el0t_64_sync_handler+0xa0/0xe4
+[  285.484304]  el0t_64_sync+0x198/0x19c
+[  286.369425] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  286.389571] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 319, name: sbpipe_test
+[  286.484602] preempt_count: 1, expected: 0
+[  286.484663] RCU nest depth: 0, expected: 0
+[  286.486464] INFO: lockdep is turned off.
+[  286.539160] CPU: 2 UID: 0 PID: 319 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  286.539241] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  286.539257] Hardware name: linux,dummy-virt (DT)
+[  286.539276] Call trace:
+[  286.543360]  show_stack+0x18/0x24 (C)
+[  286.544461]  dump_stack_lvl+0x70/0x98
+[  286.553059]  dump_stack+0x1c/0x28
+[  286.566408]  __might_resched+0x388/0x578
+[  286.577257]  __might_sleep+0x8c/0x18c
+[  286.582615]  __might_fault+0x5c/0x148
+[  286.583516]  sbpipe_write+0x384/0x6c0 [sbpipe]
+[  286.583580]  vfs_write+0x1d4/0xc74
+[  286.583611]  ksys_write+0x17c/0x1cc
+[  286.583637]  __arm64_sys_write+0x68/0xb4
+[  286.583662]  invoke_syscall.constprop.0+0x5c/0x280
+[  286.583787]  el0_svc_common.constprop.0+0xa0/0x240
+[  286.583846]  do_el0_svc+0x3c/0x60
+[  286.583873]  el0_svc+0x48/0x260
+[  286.588516]  el0t_64_sync_handler+0xa0/0xe4
+[  286.597166]  el0t_64_sync+0x198/0x19c
+[  287.372395] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  287.372519] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 321, name: sbpipe_test
+[  287.372558] preempt_count: 1, expected: 0
+[  287.373469] RCU nest depth: 0, expected: 0
+[  287.373536] INFO: lockdep is turned off.
+[  287.374616] CPU: 0 UID: 0 PID: 321 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  287.393398] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  287.406000] Hardware name: linux,dummy-virt (DT)
+[  287.406096] Call trace:
+[  287.406124]  show_stack+0x18/0x24 (C)
+[  287.406235]  dump_stack_lvl+0x70/0x98
+[  287.410477]  dump_stack+0x1c/0x28
+[  287.410605]  __might_resched+0x388/0x578
+[  287.417240]  __might_sleep+0x8c/0x18c
+[  287.434113]  __might_fault+0x5c/0x148
+[  287.438205]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  287.438351]  vfs_write+0x1d4/0xc74
+[  287.438387]  ksys_write+0x17c/0x1cc
+[  287.438481]  __arm64_sys_write+0x68/0xb4
+[  287.438518]  invoke_syscall.constprop.0+0x5c/0x280
+[  287.438561]  el0_svc_common.constprop.0+0xa0/0x240
+[  287.438589]  do_el0_svc+0x3c/0x60
+[  287.438614]  el0_svc+0x48/0x260
+[  287.438646]  el0t_64_sync_handler+0xa0/0xe4
+[  287.438672]  el0t_64_sync+0x198/0x19c
+[  288.400046] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  288.477271] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 321, name: sbpipe_test
+[  288.478389] preempt_count: 1, expected: 0
+[  288.480102] RCU nest depth: 0, expected: 0
+[  288.481039] INFO: lockdep is turned off.
+[  288.511593] CPU: 3 UID: 0 PID: 321 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  288.512517] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  288.513202] Hardware name: linux,dummy-virt (DT)
+[  288.514000] Call trace:
+[  288.518271]  show_stack+0x18/0x24 (C)
+[  288.526982]  dump_stack_lvl+0x70/0x98
+[  288.531407]  dump_stack+0x1c/0x28
+[  288.531515]  __might_resched+0x388/0x578
+[  288.533544]  __might_sleep+0x8c/0x18c
+[  288.534475]  __might_fault+0x5c/0x148
+[  288.539439]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  288.545762]  vfs_write+0x1d4/0xc74
+[  288.550758]  ksys_write+0x17c/0x1cc
+[  288.550980]  __arm64_sys_write+0x68/0xb4
+[  288.551147]  invoke_syscall.constprop.0+0x5c/0x280
+[  288.551216]  el0_svc_common.constprop.0+0xa0/0x240
+[  288.551258]  do_el0_svc+0x3c/0x60
+[  288.559154]  el0_svc+0x48/0x260
+[  288.568992]  el0t_64_sync_handler+0xa0/0xe4
+[  288.599233]  el0t_64_sync+0x198/0x19c
+[  289.426920] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  289.427065] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 320, name: sbpipe_test
+[  289.427096] preempt_count: 1, expected: 0
+[  289.427986] RCU nest depth: 0, expected: 0
+[  289.428782] INFO: lockdep is turned off.
+[  289.430379] CPU: 0 UID: 0 PID: 320 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  289.431105] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  289.438115] Hardware name: linux,dummy-virt (DT)
+[  289.441474] Call trace:
+[  289.446430]  show_stack+0x18/0x24 (C)
+[  289.450790]  dump_stack_lvl+0x70/0x98
+[  289.451090]  dump_stack+0x1c/0x28
+[  289.451158]  __might_resched+0x388/0x578
+[  289.462419]  __might_sleep+0x8c/0x18c
+[  289.465374]  __might_fault+0x5c/0x148
+[  289.468794]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  289.482264]  vfs_write+0x1d4/0xc74
+[  289.488571]  ksys_write+0x17c/0x1cc
+[  289.488667]  __arm64_sys_write+0x68/0xb4
+[  289.488897]  invoke_syscall.constprop.0+0x5c/0x280
+[  289.518335]  el0_svc_common.constprop.0+0xa0/0x240
+[  289.520732]  do_el0_svc+0x3c/0x60
+[  289.523899]  el0_svc+0x48/0x260
+[  289.525962]  el0t_64_sync_handler+0xa0/0xe4
+[  289.526201]  el0t_64_sync+0x198/0x19c
+[  290.431222] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  290.440012] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 321, name: sbpipe_test
+[  290.440088] preempt_count: 1, expected: 0
+[  290.440910] RCU nest depth: 0, expected: 0
+[  290.442607] INFO: lockdep is turned off.
+[  290.444390] CPU: 2 UID: 0 PID: 321 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  290.446844] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  290.452939] Hardware name: linux,dummy-virt (DT)
+[  290.459669] Call trace:
+[  290.459760]  show_stack+0x18/0x24 (C)
+[  290.459981]  dump_stack_lvl+0x70/0x98
+[  290.460039]  dump_stack+0x1c/0x28
+[  290.460072]  __might_resched+0x388/0x578
+[  290.460109]  __might_sleep+0x8c/0x18c
+[  290.460134]  __might_fault+0x5c/0x148
+[  290.466384]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  290.482370]  vfs_write+0x1d4/0xc74
+[  290.498197]  ksys_write+0x17c/0x1cc
+[  290.526858]  __arm64_sys_write+0x68/0xb4
+[  290.528073]  invoke_syscall.constprop.0+0x5c/0x280
+[  290.536513]  el0_svc_common.constprop.0+0xa0/0x240
+[  290.547547]  do_el0_svc+0x3c/0x60
+[  290.558466]  el0_svc+0x48/0x260
+[  290.558585]  el0t_64_sync_handler+0xa0/0xe4
+[  290.558691]  el0t_64_sync+0x198/0x19c
+[  291.489316] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  291.489435] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 322, name: sbpipe_test
+[  291.489474] preempt_count: 1, expected: 0
+[  291.493156] RCU nest depth: 0, expected: 0
+[  291.493242] INFO: lockdep is turned off.
+[  291.558556] CPU: 3 UID: 0 PID: 322 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  291.563429] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  291.565600] Hardware name: linux,dummy-virt (DT)
+[  291.565698] Call trace:
+[  291.565726]  show_stack+0x18/0x24 (C)
+[  291.566706]  dump_stack_lvl+0x70/0x98
+[  291.568704]  dump_stack+0x1c/0x28
+[  291.571318]  __might_resched+0x388/0x578
+[  291.573659]  __might_sleep+0x8c/0x18c
+[  291.575932]  __might_fault+0x5c/0x148
+[  291.578863]  sbpipe_read+0x334/0x720 [sbpipe]
+[  291.578945]  vfs_read+0x18c/0xab0
+[  291.578979]  ksys_read+0x17c/0x1cc
+[  291.579005]  __arm64_sys_read+0x68/0xb4
+[  291.579031]  invoke_syscall.constprop.0+0x5c/0x280
+[  291.579058]  el0_svc_common.constprop.0+0xa0/0x240
+[  291.579190]  do_el0_svc+0x3c/0x60
+[  291.579257]  el0_svc+0x48/0x260
+[  291.580155]  el0t_64_sync_handler+0xa0/0xe4
+[  291.583195]  el0t_64_sync+0x198/0x19c
+[  292.517899] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  292.545865] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 320, name: sbpipe_test
+[  292.545933] preempt_count: 1, expected: 0
+[  292.545952] RCU nest depth: 0, expected: 0
+[  292.547101] INFO: lockdep is turned off.
+[  292.550299] CPU: 2 UID: 0 PID: 320 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  292.552018] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  292.552083] Hardware name: linux,dummy-virt (DT)
+[  292.562309] Call trace:
+[  292.562392]  show_stack+0x18/0x24 (C)
+[  292.562486]  dump_stack_lvl+0x70/0x98
+[  292.566230]  dump_stack+0x1c/0x28
+[  292.577639]  __might_resched+0x388/0x578
+[  292.589850]  __might_sleep+0x8c/0x18c
+[  292.590134]  __might_fault+0x5c/0x148
+[  292.590258]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  292.590330]  vfs_write+0x1d4/0xc74
+[  292.591984]  ksys_write+0x17c/0x1cc
+[  292.596185]  __arm64_sys_write+0x68/0xb4
+[  292.602481]  invoke_syscall.constprop.0+0x5c/0x280
+[  292.610032]  el0_svc_common.constprop.0+0xa0/0x240
+[  292.629005]  do_el0_svc+0x3c/0x60
+[  292.629445]  el0_svc+0x48/0x260
+[  292.629535]  el0t_64_sync_handler+0xa0/0xe4
+[  292.629579]  el0t_64_sync+0x198/0x19c
+[  293.538867] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  293.539089] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 320, name: sbpipe_test
+[  293.539159] preempt_count: 1, expected: 0
+[  293.539197] RCU nest depth: 0, expected: 0
+[  293.539232] INFO: lockdep is turned off.
+[  293.539301] CPU: 0 UID: 0 PID: 320 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  293.543191] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  293.545681] Hardware name: linux,dummy-virt (DT)
+[  293.556710] Call trace:
+[  293.556926]  show_stack+0x18/0x24 (C)
+[  293.568879]  dump_stack_lvl+0x70/0x98
+[  293.587752]  dump_stack+0x1c/0x28
+[  293.588010]  __might_resched+0x388/0x578
+[  293.594505]  __might_sleep+0x8c/0x18c
+[  293.611617]  __might_fault+0x5c/0x148
+[  293.611732]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  293.611925]  vfs_write+0x1d4/0xc74
+[  293.611998]  ksys_write+0x17c/0x1cc
+[  293.615176]  __arm64_sys_write+0x68/0xb4
+[  293.629367]  invoke_syscall.constprop.0+0x5c/0x280
+[  293.634122]  el0_svc_common.constprop.0+0xa0/0x240
+[  293.634507]  do_el0_svc+0x3c/0x60
+[  293.634724]  el0_svc+0x48/0x260
+[  293.634836]  el0t_64_sync_handler+0xa0/0xe4
+[  293.649594]  el0t_64_sync+0x198/0x19c
+[  294.550849] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  294.551005] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 319, name: sbpipe_test
+[  294.551061] preempt_count: 1, expected: 0
+[  294.551094] RCU nest depth: 0, expected: 0
+[  294.551125] INFO: lockdep is turned off.
+[  294.560211] CPU: 2 UID: 0 PID: 319 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  294.562475] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  294.566890] Hardware name: linux,dummy-virt (DT)
+[  294.573639] Call trace:
+[  294.578079]  show_stack+0x18/0x24 (C)
+[  294.578189]  dump_stack_lvl+0x70/0x98
+[  294.578365]  dump_stack+0x1c/0x28
+[  294.578661]  __might_resched+0x388/0x578
+[  294.578770]  __might_sleep+0x8c/0x18c
+[  294.578809]  __might_fault+0x5c/0x148
+[  294.584852]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  294.589487]  vfs_write+0x1d4/0xc74
+[  294.594390]  ksys_write+0x17c/0x1cc
+[  294.594550]  __arm64_sys_write+0x68/0xb4
+[  294.608609]  invoke_syscall.constprop.0+0x5c/0x280
+[  294.620644]  el0_svc_common.constprop.0+0xa0/0x240
+[  294.620806]  do_el0_svc+0x3c/0x60
+[  294.620847]  el0_svc+0x48/0x260
+[  294.620894]  el0t_64_sync_handler+0xa0/0xe4
+[  294.620934]  el0t_64_sync+0x198/0x19c
+[  295.566221] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  295.569347] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 318, name: sbpipe_test
+[  295.606666] preempt_count: 1, expected: 0
+[  295.606759] RCU nest depth: 0, expected: 0
+[  295.606794] INFO: lockdep is turned off.
+[  295.606851] CPU: 3 UID: 0 PID: 318 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  295.606922] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  295.606944] Hardware name: linux,dummy-virt (DT)
+[  295.610983] Call trace:
+[  295.614412]  show_stack+0x18/0x24 (C)
+[  295.616660]  dump_stack_lvl+0x70/0x98
+[  295.622475]  dump_stack+0x1c/0x28
+[  295.624279]  __might_resched+0x388/0x578
+[  295.627084]  __might_sleep+0x8c/0x18c
+[  295.628214]  __might_fault+0x5c/0x148
+[  295.634294]  sbpipe_write+0x384/0x6c0 [sbpipe]
+[  295.641734]  vfs_write+0x1d4/0xc74
+[  295.646287]  ksys_write+0x17c/0x1cc
+[  295.646417]  __arm64_sys_write+0x68/0xb4
+[  295.646469]  invoke_syscall.constprop.0+0x5c/0x280
+[  295.646503]  el0_svc_common.constprop.0+0xa0/0x240
+[  295.646534]  do_el0_svc+0x3c/0x60
+[  295.646562]  el0_svc+0x48/0x260
+[  295.649088]  el0t_64_sync_handler+0xa0/0xe4
+[  295.661521]  el0t_64_sync+0x198/0x19c
+[  296.577989] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  296.578118] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 318, name: sbpipe_test
+[  296.578149] preempt_count: 1, expected: 0
+[  296.578167] RCU nest depth: 0, expected: 0
+[  296.578185] INFO: lockdep is turned off.
+[  296.578223] CPU: 0 UID: 0 PID: 318 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  296.580016] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  296.580937] Hardware name: linux,dummy-virt (DT)
+[  296.583257] Call trace:
+[  296.593126]  show_stack+0x18/0x24 (C)
+[  296.616869]  dump_stack_lvl+0x70/0x98
+[  296.616940]  dump_stack+0x1c/0x28
+[  296.617218]  __might_resched+0x388/0x578
+[  296.617278]  __might_sleep+0x8c/0x18c
+[  296.617464]  __might_fault+0x5c/0x148
+[  296.617558]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  296.619467]  vfs_write+0x1d4/0xc74
+[  296.622715]  ksys_write+0x17c/0x1cc
+[  296.687676]  __arm64_sys_write+0x68/0xb4
+[  296.709275]  invoke_syscall.constprop.0+0x5c/0x280
+[  296.713278]  el0_svc_common.constprop.0+0xa0/0x240
+[  296.721506]  do_el0_svc+0x3c/0x60
+[  296.727990]  el0_svc+0x48/0x260
+[  296.729698]  el0t_64_sync_handler+0xa0/0xe4
+[  296.733945]  el0t_64_sync+0x198/0x19c
+[  297.587483] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  297.587585] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 321, name: sbpipe_test
+[  297.587614] preempt_count: 1, expected: 0
+[  297.587640] RCU nest depth: 0, expected: 0
+[  297.591781] INFO: lockdep is turned off.
+[  297.629082] CPU: 3 UID: 0 PID: 321 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  297.629955] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  297.632861] Hardware name: linux,dummy-virt (DT)
+[  297.632995] Call trace:
+[  297.633047]  show_stack+0x18/0x24 (C)
+[  297.633121]  dump_stack_lvl+0x70/0x98
+[  297.633151]  dump_stack+0x1c/0x28
+[  297.633175]  __might_resched+0x388/0x578
+[  297.633202]  __might_sleep+0x8c/0x18c
+[  297.633225]  __might_fault+0x5c/0x148
+[  297.633254]  sbpipe_write+0x384/0x6c0 [sbpipe]
+[  297.634267]  vfs_write+0x1d4/0xc74
+[  297.636671]  ksys_write+0x17c/0x1cc
+[  297.638488]  __arm64_sys_write+0x68/0xb4
+[  297.640675]  invoke_syscall.constprop.0+0x5c/0x280
+[  297.640776]  el0_svc_common.constprop.0+0xa0/0x240
+[  297.641809]  do_el0_svc+0x3c/0x60
+[  297.664016]  el0_svc+0x48/0x260
+[  297.672338]  el0t_64_sync_handler+0xa0/0xe4
+[  297.674399]  el0t_64_sync+0x198/0x19c
+[  298.588842] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  298.620643] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 320, name: sbpipe_test
+[  298.620743] preempt_count: 1, expected: 0
+[  298.620774] RCU nest depth: 0, expected: 0
+[  298.620794] INFO: lockdep is turned off.
+[  298.620835] CPU: 3 UID: 0 PID: 320 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  298.620877] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  298.620890] Hardware name: linux,dummy-virt (DT)
+[  298.628091] Call trace:
+[  298.628151]  show_stack+0x18/0x24 (C)
+[  298.643217]  dump_stack_lvl+0x70/0x98
+[  298.662673]  dump_stack+0x1c/0x28
+[  298.662812]  __might_resched+0x388/0x578
+[  298.662847]  __might_sleep+0x8c/0x18c
+[  298.662872]  __might_fault+0x5c/0x148
+[  298.662930]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  298.662987]  vfs_write+0x1d4/0xc74
+[  298.666976]  ksys_write+0x17c/0x1cc
+[  298.679398]  __arm64_sys_write+0x68/0xb4
+[  298.679520]  invoke_syscall.constprop.0+0x5c/0x280
+[  298.681659]  el0_svc_common.constprop.0+0xa0/0x240
+[  298.681744]  do_el0_svc+0x3c/0x60
+[  298.702425]  el0_svc+0x48/0x260
+[  298.706385]  el0t_64_sync_handler+0xa0/0xe4
+[  298.711985]  el0t_64_sync+0x198/0x19c
+[  299.620555] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  299.644210] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 320, name: sbpipe_test
+[  299.726591] preempt_count: 1, expected: 0
+[  299.726665] RCU nest depth: 0, expected: 0
+[  299.726688] INFO: lockdep is turned off.
+[  299.726728] CPU: 3 UID: 0 PID: 320 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  299.739304] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  299.740255] Hardware name: linux,dummy-virt (DT)
+[  299.753475] Call trace:
+[  299.758579]  show_stack+0x18/0x24 (C)
+[  299.758672]  dump_stack_lvl+0x70/0x98
+[  299.758886]  dump_stack+0x1c/0x28
+[  299.758936]  __might_resched+0x388/0x578
+[  299.758970]  __might_sleep+0x8c/0x18c
+[  299.762236]  __might_fault+0x5c/0x148
+[  299.787677]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  299.787778]  vfs_write+0x1d4/0xc74
+[  299.787816]  ksys_write+0x17c/0x1cc
+[  299.787849]  __arm64_sys_write+0x68/0xb4
+[  299.787891]  invoke_syscall.constprop.0+0x5c/0x280
+[  299.788106]  el0_svc_common.constprop.0+0xa0/0x240
+[  299.788202]  do_el0_svc+0x3c/0x60
+[  299.788246]  el0_svc+0x48/0x260
+[  299.790048]  el0t_64_sync_handler+0xa0/0xe4
+[  299.801276]  el0t_64_sync+0x198/0x19c
+[  300.689424] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  300.703536] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 324, name: sbpipe_test
+[  300.704638] preempt_count: 1, expected: 0
+[  300.709420] RCU nest depth: 0, expected: 0
+[  300.740612] INFO: lockdep is turned off.
+[  300.741316] CPU: 0 UID: 0 PID: 324 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  300.773431] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  300.779517] Hardware name: linux,dummy-virt (DT)
+[  300.785018] Call trace:
+[  300.799185]  show_stack+0x18/0x24 (C)
+[  300.811762]  dump_stack_lvl+0x70/0x98
+[  300.822601]  dump_stack+0x1c/0x28
+[  300.829312]  __might_resched+0x388/0x578
+[  300.832475]  __might_sleep+0x8c/0x18c
+[  300.834153]  __might_fault+0x5c/0x148
+[  300.834265]  sbpipe_read+0x334/0x720 [sbpipe]
+[  300.834319]  vfs_read+0x18c/0xab0
+[  300.834349]  ksys_read+0x17c/0x1cc
+[  300.834374]  __arm64_sys_read+0x68/0xb4
+[  300.834454]  invoke_syscall.constprop.0+0x5c/0x280
+[  300.834503]  el0_svc_common.constprop.0+0xa0/0x240
+[  300.834532]  do_el0_svc+0x3c/0x60
+[  300.834557]  el0_svc+0x48/0x260
+[  300.834589]  el0t_64_sync_handler+0xa0/0xe4
+[  300.834615]  el0t_64_sync+0x198/0x19c
+[  301.786037] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  301.787686] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 318, name: sbpipe_test
+[  301.792480] preempt_count: 1, expected: 0
+[  301.801879] RCU nest depth: 0, expected: 0
+[  301.860779] INFO: lockdep is turned off.
+[  301.901525] CPU: 2 UID: 0 PID: 318 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  301.901708] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  301.901744] Hardware name: linux,dummy-virt (DT)
+[  301.901780] Call trace:
+[  301.901803]  show_stack+0x18/0x24 (C)
+[  301.905284]  dump_stack_lvl+0x70/0x98
+[  301.910534]  dump_stack+0x1c/0x28
+[  301.918983]  __might_resched+0x388/0x578
+[  301.925206]  __might_sleep+0x8c/0x18c
+[  301.929915]  __might_fault+0x5c/0x148
+[  301.942693]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  301.942776]  vfs_write+0x1d4/0xc74
+[  301.942816]  ksys_write+0x17c/0x1cc
+[  301.942847]  __arm64_sys_write+0x68/0xb4
+[  301.945464]  invoke_syscall.constprop.0+0x5c/0x280
+[  301.952055]  el0_svc_common.constprop.0+0xa0/0x240
+[  301.972242]  do_el0_svc+0x3c/0x60
+[  301.986276]  el0_svc+0x48/0x260
+[  301.986416]  el0t_64_sync_handler+0xa0/0xe4
+[  301.986702]  el0t_64_sync+0x198/0x19c
+[  302.786251] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  302.788166] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 321, name: sbpipe_test
+[  302.789007] preempt_count: 1, expected: 0
+[  302.866449] RCU nest depth: 0, expected: 0
+[  302.867442] INFO: lockdep is turned off.
+[  302.869110] CPU: 2 UID: 0 PID: 321 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  302.870995] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  302.871018] Hardware name: linux,dummy-virt (DT)
+[  302.871038] Call trace:
+[  302.871054]  show_stack+0x18/0x24 (C)
+[  302.886468]  dump_stack_lvl+0x70/0x98
+[  302.889916]  dump_stack+0x1c/0x28
+[  302.893779]  __might_resched+0x388/0x578
+[  302.902872]  __might_sleep+0x8c/0x18c
+[  302.902963]  __might_fault+0x5c/0x148
+[  302.903004]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  302.903295]  vfs_write+0x1d4/0xc74
+[  302.908485]  ksys_write+0x17c/0x1cc
+[  302.913496]  __arm64_sys_write+0x68/0xb4
+[  302.919365]  invoke_syscall.constprop.0+0x5c/0x280
+[  302.931046]  el0_svc_common.constprop.0+0xa0/0x240
+[  302.933628]  do_el0_svc+0x3c/0x60
+[  302.947801]  el0_svc+0x48/0x260
+[  302.964727]  el0t_64_sync_handler+0xa0/0xe4
+[  302.993119]  el0t_64_sync+0x198/0x19c
+[  303.808172] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  303.809216] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 320, name: sbpipe_test
+[  303.810182] preempt_count: 1, expected: 0
+[  303.850066] RCU nest depth: 0, expected: 0
+[  303.851681] INFO: lockdep is turned off.
+[  303.853166] CPU: 3 UID: 0 PID: 320 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  303.853975] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  303.854765] Hardware name: linux,dummy-virt (DT)
+[  303.855667] Call trace:
+[  303.857204]  show_stack+0x18/0x24 (C)
+[  303.859570]  dump_stack_lvl+0x70/0x98
+[  303.862532]  dump_stack+0x1c/0x28
+[  303.863320]  __might_resched+0x388/0x578
+[  303.864867]  __might_sleep+0x8c/0x18c
+[  303.865685]  __might_fault+0x5c/0x148
+[  303.868783]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  303.869763]  vfs_write+0x1d4/0xc74
+[  303.869839]  ksys_write+0x17c/0x1cc
+[  303.869875]  __arm64_sys_write+0x68/0xb4
+[  303.870780]  invoke_syscall.constprop.0+0x5c/0x280
+[  303.872390]  el0_svc_common.constprop.0+0xa0/0x240
+[  303.873360]  do_el0_svc+0x3c/0x60
+[  303.882482]  el0_svc+0x48/0x260
+[  303.886191]  el0t_64_sync_handler+0xa0/0xe4
+[  303.886258]  el0t_64_sync+0x198/0x19c
+[  304.840156] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  304.840301] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 320, name: sbpipe_test
+[  304.840348] preempt_count: 1, expected: 0
+[  304.840418] RCU nest depth: 0, expected: 0
+[  304.846050] INFO: lockdep is turned off.
+[  304.853645] CPU: 0 UID: 0 PID: 320 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  304.874556] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  304.874686] Hardware name: linux,dummy-virt (DT)
+[  304.874727] Call trace:
+[  304.875138]  show_stack+0x18/0x24 (C)
+[  304.875375]  dump_stack_lvl+0x70/0x98
+[  304.877540]  dump_stack+0x1c/0x28
+[  304.877607]  __might_resched+0x388/0x578
+[  304.885631]  __might_sleep+0x8c/0x18c
+[  304.918774]  __might_fault+0x5c/0x148
+[  304.918854]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  304.919135]  vfs_write+0x1d4/0xc74
+[  304.919216]  ksys_write+0x17c/0x1cc
+[  304.927355]  __arm64_sys_write+0x68/0xb4
+[  304.927463]  invoke_syscall.constprop.0+0x5c/0x280
+[  304.927499]  el0_svc_common.constprop.0+0xa0/0x240
+[  304.927680]  do_el0_svc+0x3c/0x60
+[  304.930735]  el0_svc+0x48/0x260
+[  304.936021]  el0t_64_sync_handler+0xa0/0xe4
+[  304.939523]  el0t_64_sync+0x198/0x19c
+[  305.882857] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  305.882999] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 321, name: sbpipe_test
+[  305.883029] preempt_count: 1, expected: 0
+[  305.883103] RCU nest depth: 0, expected: 0
+[  305.883168] INFO: lockdep is turned off.
+[  305.883217] CPU: 2 UID: 0 PID: 321 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  305.883261] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  305.883276] Hardware name: linux,dummy-virt (DT)
+[  305.883295] Call trace:
+[  305.883309]  show_stack+0x18/0x24 (C)
+[  305.890824]  dump_stack_lvl+0x70/0x98
+[  305.894821]  dump_stack+0x1c/0x28
+[  305.900188]  __might_resched+0x388/0x578
+[  305.906501]  __might_sleep+0x8c/0x18c
+[  305.912828]  __might_fault+0x5c/0x148
+[  305.921586]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  305.929895]  vfs_write+0x1d4/0xc74
+[  305.930053]  ksys_write+0x17c/0x1cc
+[  305.930449]  __arm64_sys_write+0x68/0xb4
+[  305.931752]  invoke_syscall.constprop.0+0x5c/0x280
+[  305.937240]  el0_svc_common.constprop.0+0xa0/0x240
+[  305.941408]  do_el0_svc+0x3c/0x60
+[  305.943432]  el0_svc+0x48/0x260
+[  305.943712]  el0t_64_sync_handler+0xa0/0xe4
+[  305.945722]  el0t_64_sync+0x198/0x19c
+[  306.906555] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  306.906727] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 324, name: sbpipe_test
+[  306.906788] preempt_count: 1, expected: 0
+[  306.906812] RCU nest depth: 0, expected: 0
+[  306.906831] INFO: lockdep is turned off.
+[  306.906899] CPU: 0 UID: 0 PID: 324 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  306.906965] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  306.906980] Hardware name: linux,dummy-virt (DT)
+[  306.909559] Call trace:
+[  306.910271]  show_stack+0x18/0x24 (C)
+[  306.914268]  dump_stack_lvl+0x70/0x98
+[  306.920478]  dump_stack+0x1c/0x28
+[  306.921248]  __might_resched+0x388/0x578
+[  306.922026]  __might_sleep+0x8c/0x18c
+[  306.927604]  __might_fault+0x5c/0x148
+[  306.928378]  sbpipe_read+0x334/0x720 [sbpipe]
+[  306.929156]  vfs_read+0x18c/0xab0
+[  306.931261]  ksys_read+0x17c/0x1cc
+[  306.931947]  __arm64_sys_read+0x68/0xb4
+[  306.939706]  invoke_syscall.constprop.0+0x5c/0x280
+[  306.941951]  el0_svc_common.constprop.0+0xa0/0x240
+[  306.942287]  do_el0_svc+0x3c/0x60
+[  306.944340]  el0_svc+0x48/0x260
+[  306.947999]  el0t_64_sync_handler+0xa0/0xe4
+[  306.951836]  el0t_64_sync+0x198/0x19c
+[  307.918510] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  307.944475] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 321, name: sbpipe_test
+[  307.949935] preempt_count: 1, expected: 0
+[  307.950588] RCU nest depth: 0, expected: 0
+[  307.950694] INFO: lockdep is turned off.
+[  307.950792] CPU: 3 UID: 0 PID: 321 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  307.950905] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  307.950943] Hardware name: linux,dummy-virt (DT)
+[  307.950988] Call trace:
+[  307.951020]  show_stack+0x18/0x24 (C)
+[  307.952078]  dump_stack_lvl+0x70/0x98
+[  307.953540]  dump_stack+0x1c/0x28
+[  307.955215]  __might_resched+0x388/0x578
+[  307.956627]  __might_sleep+0x8c/0x18c
+[  307.958666]  __might_fault+0x5c/0x148
+[  307.963747]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  307.963827]  vfs_write+0x1d4/0xc74
+[  307.963863]  ksys_write+0x17c/0x1cc
+[  307.972833]  __arm64_sys_write+0x68/0xb4
+[  307.973972]  invoke_syscall.constprop.0+0x5c/0x280
+[  307.977233]  el0_svc_common.constprop.0+0xa0/0x240
+[  307.993756]  do_el0_svc+0x3c/0x60
+[  307.994654]  el0_svc+0x48/0x260
+[  307.995536]  el0t_64_sync_handler+0xa0/0xe4
+[  307.996523]  el0t_64_sync+0x198/0x19c
+[  308.925043] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  308.925829] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 320, name: sbpipe_test
+[  308.929911] preempt_count: 1, expected: 0
+[  308.929983] RCU nest depth: 0, expected: 0
+[  308.932825] INFO: lockdep is turned off.
+[  308.933610] CPU: 2 UID: 0 PID: 320 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  308.939956] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  308.949115] Hardware name: linux,dummy-virt (DT)
+[  308.949993] Call trace:
+[  308.950107]  show_stack+0x18/0x24 (C)
+[  308.951710]  dump_stack_lvl+0x70/0x98
+[  308.954118]  dump_stack+0x1c/0x28
+[  308.954185]  __might_resched+0x388/0x578
+[  308.954236]  __might_sleep+0x8c/0x18c
+[  308.954270]  __might_fault+0x5c/0x148
+[  308.954366]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  308.954430]  vfs_write+0x1d4/0xc74
+[  308.954464]  ksys_write+0x17c/0x1cc
+[  308.954489]  __arm64_sys_write+0x68/0xb4
+[  308.954513]  invoke_syscall.constprop.0+0x5c/0x280
+[  308.954542]  el0_svc_common.constprop.0+0xa0/0x240
+[  308.958500]  do_el0_svc+0x3c/0x60
+[  308.966590]  el0_svc+0x48/0x260
+[  308.968603]  el0t_64_sync_handler+0xa0/0xe4
+[  308.968763]  el0t_64_sync+0x198/0x19c
+[  309.942317] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  309.943909] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 321, name: sbpipe_test
+[  309.945794] preempt_count: 1, expected: 0
+[  309.977884] RCU nest depth: 0, expected: 0
+[  309.977983] INFO: lockdep is turned off.
+[  309.978091] CPU: 0 UID: 0 PID: 321 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  309.979013] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  309.979858] Hardware name: linux,dummy-virt (DT)
+[  309.980657] Call trace:
+[  309.982634]  show_stack+0x18/0x24 (C)
+[  309.984156]  dump_stack_lvl+0x70/0x98
+[  310.009472]  dump_stack+0x1c/0x28
+[  310.012640]  __might_resched+0x388/0x578
+[  310.012799]  __might_sleep+0x8c/0x18c
+[  310.016799]  __might_fault+0x5c/0x148
+[  310.017214]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  310.024575]  vfs_write+0x1d4/0xc74
+[  310.030421]  ksys_write+0x17c/0x1cc
+[  310.031576]  __arm64_sys_write+0x68/0xb4
+[  310.041789]  invoke_syscall.constprop.0+0x5c/0x280
+[  310.046127]  el0_svc_common.constprop.0+0xa0/0x240
+[  310.046156]  do_el0_svc+0x3c/0x60
+[  310.046181]  el0_svc+0x48/0x260
+[  310.046214]  el0t_64_sync_handler+0xa0/0xe4
+[  310.046240]  el0t_64_sync+0x198/0x19c
+[  310.967093] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  311.014200] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 318, name: sbpipe_test
+[  311.014312] preempt_count: 1, expected: 0
+[  311.016289] RCU nest depth: 0, expected: 0
+[  311.020077] INFO: lockdep is turned off.
+[  311.060646] CPU: 2 UID: 0 PID: 318 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  311.060745] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  311.060762] Hardware name: linux,dummy-virt (DT)
+[  311.060784] Call trace:
+[  311.060800]  show_stack+0x18/0x24 (C)
+[  311.060878]  dump_stack_lvl+0x70/0x98
+[  311.062555]  dump_stack+0x1c/0x28
+[  311.062657]  __might_resched+0x388/0x578
+[  311.066362]  __might_sleep+0x8c/0x18c
+[  311.075489]  __might_fault+0x5c/0x148
+[  311.081937]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  311.083594]  vfs_write+0x1d4/0xc74
+[  311.089739]  ksys_write+0x17c/0x1cc
+[  311.096564]  __arm64_sys_write+0x68/0xb4
+[  311.100197]  invoke_syscall.constprop.0+0x5c/0x280
+[  311.101366]  el0_svc_common.constprop.0+0xa0/0x240
+[  311.102385]  do_el0_svc+0x3c/0x60
+[  311.104448]  el0_svc+0x48/0x260
+[  311.104514]  el0t_64_sync_handler+0xa0/0xe4
+[  311.104618]  el0t_64_sync+0x198/0x19c
+[  312.033281] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  312.033430] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 320, name: sbpipe_test
+[  312.033468] preempt_count: 1, expected: 0
+[  312.033489] RCU nest depth: 0, expected: 0
+[  312.033510] INFO: lockdep is turned off.
+[  312.033553] CPU: 2 UID: 0 PID: 320 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  312.033601] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  312.033617] Hardware name: linux,dummy-virt (DT)
+[  312.033638] Call trace:
+[  312.033653]  show_stack+0x18/0x24 (C)
+[  312.033720]  dump_stack_lvl+0x70/0x98
+[  312.033753]  dump_stack+0x1c/0x28
+[  312.033819]  __might_resched+0x388/0x578
+[  312.033856]  __might_sleep+0x8c/0x18c
+[  312.033887]  __might_fault+0x5c/0x148
+[  312.033920]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  312.033970]  vfs_write+0x1d4/0xc74
+[  312.034901]  ksys_write+0x17c/0x1cc
+[  312.035742]  __arm64_sys_write+0x68/0xb4
+[  312.037292]  invoke_syscall.constprop.0+0x5c/0x280
+[  312.038372]  el0_svc_common.constprop.0+0xa0/0x240
+[  312.040249]  do_el0_svc+0x3c/0x60
+[  312.040311]  el0_svc+0x48/0x260
+[  312.041177]  el0t_64_sync_handler+0xa0/0xe4
+[  312.043781]  el0t_64_sync+0x198/0x19c
+[  313.208249] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  313.218539] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 321, name: sbpipe_test
+[  313.254692] preempt_count: 1, expected: 0
+[  313.254796] RCU nest depth: 0, expected: 0
+[  313.254839] INFO: lockdep is turned off.
+[  313.254916] CPU: 3 UID: 0 PID: 321 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  313.256050] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  313.256954] Hardware name: linux,dummy-virt (DT)
+[  313.257854] Call trace:
+[  313.262963]  show_stack+0x18/0x24 (C)
+[  313.296649]  dump_stack_lvl+0x70/0x98
+[  313.299493]  dump_stack+0x1c/0x28
+[  313.312560]  __might_resched+0x388/0x578
+[  313.330397]  __might_sleep+0x8c/0x18c
+[  313.346116]  __might_fault+0x5c/0x148
+[  313.353824]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  313.369900]  vfs_write+0x1d4/0xc74
+[  313.371357]  ksys_write+0x17c/0x1cc
+[  313.373507]  __arm64_sys_write+0x68/0xb4
+[  313.377576]  invoke_syscall.constprop.0+0x5c/0x280
+[  313.380374]  el0_svc_common.constprop.0+0xa0/0x240
+[  313.380443]  do_el0_svc+0x3c/0x60
+[  313.386733]  el0_svc+0x48/0x260
+[  313.388952]  el0t_64_sync_handler+0xa0/0xe4
+[  313.392174]  el0t_64_sync+0x198/0x19c
+[  314.209351] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  314.209493] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 321, name: sbpipe_test
+[  314.209543] preempt_count: 1, expected: 0
+[  314.209573] RCU nest depth: 0, expected: 0
+[  314.209604] INFO: lockdep is turned off.
+[  314.209661] CPU: 3 UID: 0 PID: 321 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  314.209738] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  314.210801] Hardware name: linux,dummy-virt (DT)
+[  314.212740] Call trace:
+[  314.214432]  show_stack+0x18/0x24 (C)
+[  314.239728]  dump_stack_lvl+0x70/0x98
+[  314.249021]  dump_stack+0x1c/0x28
+[  314.249272]  __might_resched+0x388/0x578
+[  314.249320]  __might_sleep+0x8c/0x18c
+[  314.249384]  __might_fault+0x5c/0x148
+[  314.249470]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  314.249516]  vfs_write+0x1d4/0xc74
+[  314.252093]  ksys_write+0x17c/0x1cc
+[  314.254329]  __arm64_sys_write+0x68/0xb4
+[  314.272923]  invoke_syscall.constprop.0+0x5c/0x280
+[  314.275901]  el0_svc_common.constprop.0+0xa0/0x240
+[  314.276047]  do_el0_svc+0x3c/0x60
+[  314.287435]  el0_svc+0x48/0x260
+[  314.287708]  el0t_64_sync_handler+0xa0/0xe4
+[  314.287833]  el0t_64_sync+0x198/0x19c
+[  315.248521] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  315.251762] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 318, name: sbpipe_test
+[  315.279699] preempt_count: 1, expected: 0
+[  315.293955] RCU nest depth: 0, expected: 0
+[  315.294032] INFO: lockdep is turned off.
+[  315.296020] CPU: 3 UID: 0 PID: 318 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  315.296982] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  315.311867] Hardware name: linux,dummy-virt (DT)
+[  315.317351] Call trace:
+[  315.318584]  show_stack+0x18/0x24 (C)
+[  315.325337]  dump_stack_lvl+0x70/0x98
+[  315.327041]  dump_stack+0x1c/0x28
+[  315.327120]  __might_resched+0x388/0x578
+[  315.327166]  __might_sleep+0x8c/0x18c
+[  315.327203]  __might_fault+0x5c/0x148
+[  315.327242]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  315.329032]  vfs_write+0x1d4/0xc74
+[  315.334625]  ksys_write+0x17c/0x1cc
+[  315.334792]  __arm64_sys_write+0x68/0xb4
+[  315.334884]  invoke_syscall.constprop.0+0x5c/0x280
+[  315.334930]  el0_svc_common.constprop.0+0xa0/0x240
+[  315.335112]  do_el0_svc+0x3c/0x60
+[  315.335192]  el0_svc+0x48/0x260
+[  315.340357]  el0t_64_sync_handler+0xa0/0xe4
+[  315.345236]  el0t_64_sync+0x198/0x19c
+[  316.246096] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  316.247177] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 324, name: sbpipe_test
+[  316.248806] preempt_count: 1, expected: 0
+[  316.248869] RCU nest depth: 0, expected: 0
+[  316.249679] INFO: lockdep is turned off.
+[  316.253645] CPU: 3 UID: 0 PID: 324 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  316.258336] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  316.259190] Hardware name: linux,dummy-virt (DT)
+[  316.259222] Call trace:
+[  316.261128]  show_stack+0x18/0x24 (C)
+[  316.261981]  dump_stack_lvl+0x70/0x98
+[  316.264146]  dump_stack+0x1c/0x28
+[  316.268260]  __might_resched+0x388/0x578
+[  316.269180]  __might_sleep+0x8c/0x18c
+[  316.269230]  __might_fault+0x5c/0x148
+[  316.269263]  sbpipe_read+0x334/0x720 [sbpipe]
+[  316.277106]  vfs_read+0x18c/0xab0
+[  316.280755]  ksys_read+0x17c/0x1cc
+[  316.280942]  __arm64_sys_read+0x68/0xb4
+[  316.281003]  invoke_syscall.constprop.0+0x5c/0x280
+[  316.281035]  el0_svc_common.constprop.0+0xa0/0x240
+[  316.281062]  do_el0_svc+0x3c/0x60
+[  316.282940]  el0_svc+0x48/0x260
+[  316.286481]  el0t_64_sync_handler+0xa0/0xe4
+[  316.286539]  el0t_64_sync+0x198/0x19c
+[  317.298197] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  317.298337] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 318, name: sbpipe_test
+[  317.298373] preempt_count: 1, expected: 0
+[  317.298394] RCU nest depth: 0, expected: 0
+[  317.298415] INFO: lockdep is turned off.
+[  317.298458] CPU: 0 UID: 0 PID: 318 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  317.298506] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  317.298522] Hardware name: linux,dummy-virt (DT)
+[  317.298543] Call trace:
+[  317.298561]  show_stack+0x18/0x24 (C)
+[  317.298630]  dump_stack_lvl+0x70/0x98
+[  317.298665]  dump_stack+0x1c/0x28
+[  317.298696]  __might_resched+0x388/0x578
+[  317.298731]  __might_sleep+0x8c/0x18c
+[  317.298760]  __might_fault+0x5c/0x148
+[  317.300141]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  317.301181]  vfs_write+0x1d4/0xc74
+[  317.305327]  ksys_write+0x17c/0x1cc
+[  317.305435]  __arm64_sys_write+0x68/0xb4
+[  317.305468]  invoke_syscall.constprop.0+0x5c/0x280
+[  317.305501]  el0_svc_common.constprop.0+0xa0/0x240
+[  317.305542]  do_el0_svc+0x3c/0x60
+[  317.305582]  el0_svc+0x48/0x260
+[  317.306713]  el0t_64_sync_handler+0xa0/0xe4
+[  317.312781]  el0t_64_sync+0x198/0x19c
+[  318.327186] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  318.349123] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 321, name: sbpipe_test
+[  318.349273] preempt_count: 1, expected: 0
+[  318.349349] RCU nest depth: 0, expected: 0
+[  318.349383] INFO: lockdep is turned off.
+[  318.349440] CPU: 2 UID: 0 PID: 321 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  318.349502] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  318.349523] Hardware name: linux,dummy-virt (DT)
+[  318.350454] Call trace:
+[  318.352013]  show_stack+0x18/0x24 (C)
+[  318.352726]  dump_stack_lvl+0x70/0x98
+[  318.353458]  dump_stack+0x1c/0x28
+[  318.369325]  __might_resched+0x388/0x578
+[  318.374862]  __might_sleep+0x8c/0x18c
+[  318.374926]  __might_fault+0x5c/0x148
+[  318.374960]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  318.377406]  vfs_write+0x1d4/0xc74
+[  318.378914]  ksys_write+0x17c/0x1cc
+[  318.379136]  __arm64_sys_write+0x68/0xb4
+[  318.379216]  invoke_syscall.constprop.0+0x5c/0x280
+[  318.381261]  el0_svc_common.constprop.0+0xa0/0x240
+[  318.385314]  do_el0_svc+0x3c/0x60
+[  318.388535]  el0_svc+0x48/0x260
+[  318.403727]  el0t_64_sync_handler+0xa0/0xe4
+[  318.418211]  el0t_64_sync+0x198/0x19c
+[  319.316448] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  319.320594] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 322, name: sbpipe_test
+[  319.346821] preempt_count: 1, expected: 0
+[  319.350004] RCU nest depth: 0, expected: 0
+[  319.350992] INFO: lockdep is turned off.
+[  319.351052] CPU: 3 UID: 0 PID: 322 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  319.351105] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  319.351119] Hardware name: linux,dummy-virt (DT)
+[  319.351138] Call trace:
+[  319.351153]  show_stack+0x18/0x24 (C)
+[  319.352195]  dump_stack_lvl+0x70/0x98
+[  319.353179]  dump_stack+0x1c/0x28
+[  319.356744]  __might_resched+0x388/0x578
+[  319.360242]  __might_sleep+0x8c/0x18c
+[  319.361224]  __might_fault+0x5c/0x148
+[  319.361290]  sbpipe_read+0x334/0x720 [sbpipe]
+[  319.363728]  vfs_read+0x18c/0xab0
+[  319.369619]  ksys_read+0x17c/0x1cc
+[  319.369746]  __arm64_sys_read+0x68/0xb4
+[  319.377688]  invoke_syscall.constprop.0+0x5c/0x280
+[  319.379464]  el0_svc_common.constprop.0+0xa0/0x240
+[  319.379536]  do_el0_svc+0x3c/0x60
+[  319.379564]  el0_svc+0x48/0x260
+[  319.379691]  el0t_64_sync_handler+0xa0/0xe4
+[  319.379745]  el0t_64_sync+0x198/0x19c
+[  320.346490] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  320.368363] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 322, name: sbpipe_test
+[  320.368480] preempt_count: 1, expected: 0
+[  320.369743] RCU nest depth: 0, expected: 0
+[  320.405549] INFO: lockdep is turned off.
+[  320.426555] CPU: 2 UID: 0 PID: 322 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  320.459391] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  320.463780] Hardware name: linux,dummy-virt (DT)
+[  320.482491] Call trace:
+[  320.500322]  show_stack+0x18/0x24 (C)
+[  320.500694]  dump_stack_lvl+0x70/0x98
+[  320.500791]  dump_stack+0x1c/0x28
+[  320.530334]  __might_resched+0x388/0x578
+[  320.548595]  __might_sleep+0x8c/0x18c
+[  320.548773]  __might_fault+0x5c/0x148
+[  320.549047]  sbpipe_read+0x334/0x720 [sbpipe]
+[  320.549283]  vfs_read+0x18c/0xab0
+[  320.549372]  ksys_read+0x17c/0x1cc
+[  320.549579]  __arm64_sys_read+0x68/0xb4
+[  320.549782]  invoke_syscall.constprop.0+0x5c/0x280
+[  320.549862]  el0_svc_common.constprop.0+0xa0/0x240
+[  320.549917]  do_el0_svc+0x3c/0x60
+[  320.549963]  el0_svc+0x48/0x260
+[  320.550050]  el0t_64_sync_handler+0xa0/0xe4
+[  320.550108]  el0t_64_sync+0x198/0x19c
+[  321.530868] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  321.533359] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 318, name: sbpipe_test
+[  321.591142] preempt_count: 1, expected: 0
+[  321.591301] RCU nest depth: 0, expected: 0
+[  321.593319] INFO: lockdep is turned off.
+[  321.598244] CPU: 2 UID: 0 PID: 318 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  321.603269] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  321.604109] Hardware name: linux,dummy-virt (DT)
+[  321.617541] Call trace:
+[  321.617676]  show_stack+0x18/0x24 (C)
+[  321.617871]  dump_stack_lvl+0x70/0x98
+[  321.617952]  dump_stack+0x1c/0x28
+[  321.620585]  __might_resched+0x388/0x578
+[  321.623525]  __might_sleep+0x8c/0x18c
+[  321.633310]  __might_fault+0x5c/0x148
+[  321.636592]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  321.636682]  vfs_write+0x1d4/0xc74
+[  321.636731]  ksys_write+0x17c/0x1cc
+[  321.639868]  __arm64_sys_write+0x68/0xb4
+[  321.655784]  invoke_syscall.constprop.0+0x5c/0x280
+[  321.669252]  el0_svc_common.constprop.0+0xa0/0x240
+[  321.688769]  do_el0_svc+0x3c/0x60
+[  321.694655]  el0_svc+0x48/0x260
+[  321.694752]  el0t_64_sync_handler+0xa0/0xe4
+[  321.694791]  el0t_64_sync+0x198/0x19c
+[  322.605217] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  322.605441] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 319, name: sbpipe_test
+[  322.622394] preempt_count: 1, expected: 0
+[  322.623428] RCU nest depth: 0, expected: 0
+[  322.625325] INFO: lockdep is turned off.
+[  322.625411] CPU: 3 UID: 0 PID: 319 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  322.625488] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  322.626371] Hardware name: linux,dummy-virt (DT)
+[  322.638323] Call trace:
+[  322.649607]  show_stack+0x18/0x24 (C)
+[  322.649824]  dump_stack_lvl+0x70/0x98
+[  322.649969]  dump_stack+0x1c/0x28
+[  322.650133]  __might_resched+0x388/0x578
+[  322.650197]  __might_sleep+0x8c/0x18c
+[  322.650241]  __might_fault+0x5c/0x148
+[  322.651498]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  322.651606]  vfs_write+0x1d4/0xc74
+[  322.651656]  ksys_write+0x17c/0x1cc
+[  322.652798]  __arm64_sys_write+0x68/0xb4
+[  322.654758]  invoke_syscall.constprop.0+0x5c/0x280
+[  322.660790]  el0_svc_common.constprop.0+0xa0/0x240
+[  322.686670]  do_el0_svc+0x3c/0x60
+[  322.693313]  el0_svc+0x48/0x260
+[  322.693477]  el0t_64_sync_handler+0xa0/0xe4
+[  322.696375]  el0t_64_sync+0x198/0x19c
+[  323.691242] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  323.696698] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 322, name: sbpipe_test
+[  323.741443] preempt_count: 1, expected: 0
+[  323.741534] RCU nest depth: 0, expected: 0
+[  323.741573] INFO: lockdep is turned off.
+[  323.741761] CPU: 2 UID: 0 PID: 322 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  323.742793] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  323.743645] Hardware name: linux,dummy-virt (DT)
+[  323.744551] Call trace:
+[  323.746247]  show_stack+0x18/0x24 (C)
+[  323.748798]  dump_stack_lvl+0x70/0x98
+[  323.751430]  dump_stack+0x1c/0x28
+[  323.754282]  __might_resched+0x388/0x578
+[  323.757556]  __might_sleep+0x8c/0x18c
+[  323.760040]  __might_fault+0x5c/0x148
+[  323.765340]  sbpipe_read+0x334/0x720 [sbpipe]
+[  323.772003]  vfs_read+0x18c/0xab0
+[  323.776143]  ksys_read+0x17c/0x1cc
+[  323.777965]  __arm64_sys_read+0x68/0xb4
+[  323.820786]  invoke_syscall.constprop.0+0x5c/0x280
+[  323.861658]  el0_svc_common.constprop.0+0xa0/0x240
+[  323.874414]  do_el0_svc+0x3c/0x60
+[  323.878003]  el0_svc+0x48/0x260
+[  323.885299]  el0t_64_sync_handler+0xa0/0xe4
+[  323.885357]  el0t_64_sync+0x198/0x19c
+[  324.704706] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  324.707860] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 321, name: sbpipe_test
+[  324.707958] preempt_count: 1, expected: 0
+[  324.709977] RCU nest depth: 0, expected: 0
+[  324.715762] INFO: lockdep is turned off.
+[  324.749940] CPU: 3 UID: 0 PID: 321 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  324.753802] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  324.769186] Hardware name: linux,dummy-virt (DT)
+[  324.777560] Call trace:
+[  324.777611]  show_stack+0x18/0x24 (C)
+[  324.788391]  dump_stack_lvl+0x70/0x98
+[  324.788858]  dump_stack+0x1c/0x28
+[  324.789014]  __might_resched+0x388/0x578
+[  324.789146]  __might_sleep+0x8c/0x18c
+[  324.789193]  __might_fault+0x5c/0x148
+[  324.789307]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  324.789440]  vfs_write+0x1d4/0xc74
+[  324.789497]  ksys_write+0x17c/0x1cc
+[  324.789536]  __arm64_sys_write+0x68/0xb4
+[  324.789576]  invoke_syscall.constprop.0+0x5c/0x280
+[  324.789621]  el0_svc_common.constprop.0+0xa0/0x240
+[  324.789664]  do_el0_svc+0x3c/0x60
+[  324.789702]  el0_svc+0x48/0x260
+[  324.789750]  el0t_64_sync_handler+0xa0/0xe4
+[  324.791503]  el0t_64_sync+0x198/0x19c
+[  325.799338] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  325.803174] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 324, name: sbpipe_test
+[  325.851094] preempt_count: 1, expected: 0
+[  325.851254] RCU nest depth: 0, expected: 0
+[  325.851312] INFO: lockdep is turned off.
+[  325.851397] CPU: 0 UID: 0 PID: 324 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  325.852865] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  325.855039] Hardware name: linux,dummy-virt (DT)
+[  325.862252] Call trace:
+[  325.865958]  show_stack+0x18/0x24 (C)
+[  325.883353]  dump_stack_lvl+0x70/0x98
+[  325.902714]  dump_stack+0x1c/0x28
+[  325.902929]  __might_resched+0x388/0x578
+[  325.903776]  __might_sleep+0x8c/0x18c
+[  325.906481]  __might_fault+0x5c/0x148
+[  325.932657]  sbpipe_read+0x334/0x720 [sbpipe]
+[  325.936742]  vfs_read+0x18c/0xab0
+[  325.939994]  ksys_read+0x17c/0x1cc
+[  325.949937]  __arm64_sys_read+0x68/0xb4
+[  325.950086]  invoke_syscall.constprop.0+0x5c/0x280
+[  325.950135]  el0_svc_common.constprop.0+0xa0/0x240
+[  325.950163]  do_el0_svc+0x3c/0x60
+[  325.950198]  el0_svc+0x48/0x260
+[  325.950236]  el0t_64_sync_handler+0xa0/0xe4
+[  325.950262]  el0t_64_sync+0x198/0x19c
+[  326.831386] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  326.832376] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 320, name: sbpipe_test
+[  326.833241] preempt_count: 1, expected: 0
+[  326.834746] RCU nest depth: 0, expected: 0
+[  326.835637] INFO: lockdep is turned off.
+[  326.836786] CPU: 2 UID: 0 PID: 320 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  326.836860] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  326.837831] Hardware name: linux,dummy-virt (DT)
+[  326.839543] Call trace:
+[  326.842467]  show_stack+0x18/0x24 (C)
+[  326.845363]  dump_stack_lvl+0x70/0x98
+[  326.848857]  dump_stack+0x1c/0x28
+[  326.852187]  __might_resched+0x388/0x578
+[  326.853903]  __might_sleep+0x8c/0x18c
+[  326.855495]  __might_fault+0x5c/0x148
+[  326.866755]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  326.874267]  vfs_write+0x1d4/0xc74
+[  326.874381]  ksys_write+0x17c/0x1cc
+[  326.874559]  __arm64_sys_write+0x68/0xb4
+[  326.874664]  invoke_syscall.constprop.0+0x5c/0x280
+[  326.874716]  el0_svc_common.constprop.0+0xa0/0x240
+[  326.874748]  do_el0_svc+0x3c/0x60
+[  326.874775]  el0_svc+0x48/0x260
+[  326.875665]  el0t_64_sync_handler+0xa0/0xe4
+[  326.882239]  el0t_64_sync+0x198/0x19c
+[  327.878851] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:201
+[  327.879967] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 322, name: sbpipe_test
+[  327.882294] preempt_count: 1, expected: 0
+[  327.931364] RCU nest depth: 0, expected: 0
+[  327.931449] INFO: lockdep is turned off.
+[  327.931499] CPU: 3 UID: 0 PID: 322 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  327.932460] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  327.935651] Hardware name: linux,dummy-virt (DT)
+[  327.939884] Call trace:
+[  327.940753]  show_stack+0x18/0x24 (C)
+[  327.946502]  dump_stack_lvl+0x70/0x98
+[  327.949411]  dump_stack+0x1c/0x28
+[  327.953796]  __might_resched+0x388/0x578
+[  327.955503]  __might_sleep+0x8c/0x18c
+[  327.960821]  __might_fault+0x5c/0x148
+[  327.961954]  sbpipe_read+0x334/0x720 [sbpipe]
+[  327.965367]  vfs_read+0x18c/0xab0
+[  327.966259]  ksys_read+0x17c/0x1cc
+[  327.972894]  __arm64_sys_read+0x68/0xb4
+[  327.972948]  invoke_syscall.constprop.0+0x5c/0x280
+[  327.972983]  el0_svc_common.constprop.0+0xa0/0x240
+[  327.973013]  do_el0_svc+0x3c/0x60
+[  327.973039]  el0_svc+0x48/0x260
+[  327.973070]  el0t_64_sync_handler+0xa0/0xe4
+[  327.973096]  el0t_64_sync+0x198/0x19c
+[  328.881524] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  328.881726] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 320, name: sbpipe_test
+[  328.881783] preempt_count: 1, expected: 0
+[  328.881816] RCU nest depth: 0, expected: 0
+[  328.881847] INFO: lockdep is turned off.
+[  328.881908] CPU: 2 UID: 0 PID: 320 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  328.882998] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  328.884227] Hardware name: linux,dummy-virt (DT)
+[  328.885149] Call trace:
+[  328.886828]  show_stack+0x18/0x24 (C)
+[  328.890207]  dump_stack_lvl+0x70/0x98
+[  328.919030]  dump_stack+0x1c/0x28
+[  328.928603]  __might_resched+0x388/0x578
+[  328.928847]  __might_sleep+0x8c/0x18c
+[  328.929162]  __might_fault+0x5c/0x148
+[  328.929277]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  328.929351]  vfs_write+0x1d4/0xc74
+[  328.929396]  ksys_write+0x17c/0x1cc
+[  328.929483]  __arm64_sys_write+0x68/0xb4
+[  328.929526]  invoke_syscall.constprop.0+0x5c/0x280
+[  328.930713]  el0_svc_common.constprop.0+0xa0/0x240
+[  328.938278]  do_el0_svc+0x3c/0x60
+[  328.949883]  el0_svc+0x48/0x260
+[  328.952295]  el0t_64_sync_handler+0xa0/0xe4
+[  328.952423]  el0t_64_sync+0x198/0x19c
+[  329.900293] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  329.900436] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 318, name: sbpipe_test
+[  329.905288] preempt_count: 1, expected: 0
+[  329.940677] RCU nest depth: 0, expected: 0
+[  329.940758] INFO: lockdep is turned off.
+[  329.953034] CPU: 0 UID: 0 PID: 318 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  329.974317] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  329.974351] Hardware name: linux,dummy-virt (DT)
+[  329.976852] Call trace:
+[  329.978840]  show_stack+0x18/0x24 (C)
+[  329.979033]  dump_stack_lvl+0x70/0x98
+[  329.979100]  dump_stack+0x1c/0x28
+[  329.983202]  __might_resched+0x388/0x578
+[  329.992913]  __might_sleep+0x8c/0x18c
+[  329.993054]  __might_fault+0x5c/0x148
+[  329.997761]  sbpipe_write+0x384/0x6c0 [sbpipe]
+[  329.998742]  vfs_write+0x1d4/0xc74
+[  329.998779]  ksys_write+0x17c/0x1cc
+[  329.998808]  __arm64_sys_write+0x68/0xb4
+[  329.998835]  invoke_syscall.constprop.0+0x5c/0x280
+[  330.002338]  el0_svc_common.constprop.0+0xa0/0x240
+[  330.005821]  do_el0_svc+0x3c/0x60
+[  330.005887]  el0_svc+0x48/0x260
+[  330.012234]  el0t_64_sync_handler+0xa0/0xe4
+[  330.023434]  el0t_64_sync+0x198/0x19c
+[  330.902898] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  330.921070] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 321, name: sbpipe_test
+[  330.921880] preempt_count: 1, expected: 0
+[  330.923615] RCU nest depth: 0, expected: 0
+[  330.923692] INFO: lockdep is turned off.
+[  330.923735] CPU: 3 UID: 0 PID: 321 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  330.923780] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  330.923793] Hardware name: linux,dummy-virt (DT)
+[  330.923811] Call trace:
+[  330.923823]  show_stack+0x18/0x24 (C)
+[  330.923884]  dump_stack_lvl+0x70/0x98
+[  330.923910]  dump_stack+0x1c/0x28
+[  330.923935]  __might_resched+0x388/0x578
+[  330.923962]  __might_sleep+0x8c/0x18c
+[  330.923985]  __might_fault+0x5c/0x148
+[  330.927423]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  330.928207]  vfs_write+0x1d4/0xc74
+[  330.930244]  ksys_write+0x17c/0x1cc
+[  330.931178]  __arm64_sys_write+0x68/0xb4
+[  330.942459]  invoke_syscall.constprop.0+0x5c/0x280
+[  330.947086]  el0_svc_common.constprop.0+0xa0/0x240
+[  330.955022]  do_el0_svc+0x3c/0x60
+[  330.963374]  el0_svc+0x48/0x260
+[  330.963566]  el0t_64_sync_handler+0xa0/0xe4
+[  330.963671]  el0t_64_sync+0x198/0x19c
+[  352.155060] sbpipe: unregistered 2 devices and cleaned up
+[  352.459619] sbpipe: registered 2 devices (major=510, minors=0..1, capacity=128, fault=3)
+[  352.883060] BUG: sleeping function called from invalid context at /home/adminsixpham/sbpipe-env/linux-7.0.14/include/linux/uaccess.h:169
+[  352.883378] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 336, name: sbpipe_test
+[  352.883453] preempt_count: 1, expected: 0
+[  352.883495] RCU nest depth: 0, expected: 0
+[  352.883534] INFO: lockdep is turned off.
+[  352.883576] CPU: 0 UID: 0 PID: 336 Comm: sbpipe_test Tainted: G        W  O        7.0.14 #1 PREEMPT 
+[  352.886652] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  352.894260] Hardware name: linux,dummy-virt (DT)
+[  352.901200] Call trace:
+[  352.923422]  show_stack+0x18/0x24 (C)
+[  352.932209]  dump_stack_lvl+0x70/0x98
+[  352.932339]  dump_stack+0x1c/0x28
+[  352.949769]  __might_resched+0x388/0x578
+[  352.955359]  __might_sleep+0x8c/0x18c
+[  352.957939]  __might_fault+0x5c/0x148
+[  352.973370]  sbpipe_write+0x2d0/0x6c0 [sbpipe]
+[  352.986669]  vfs_write+0x1d4/0xc74
+[  352.991693]  ksys_write+0x17c/0x1cc
+[  352.991868]  __arm64_sys_write+0x68/0xb4
+[  353.002924]  invoke_syscall.constprop.0+0x5c/0x280
+[  353.003263]  el0_svc_common.constprop.0+0xa0/0x240
+[  353.003310]  do_el0_svc+0x3c/0x60
+[  353.003338]  el0_svc+0x48/0x260
+[  353.007060]  el0t_64_sync_handler+0xa0/0xe4
+[  353.010615]  el0t_64_sync+0x198/0x19c
+[  354.350310] sbpipe: unregistered 2 devices and cleaned up
+[  354.602427] sbpipe: capacity=10 ngoai khoang [64, 1048576]
+[  354.911629] sbpipe: capacity=10 ngoai khoang [64, 1048576]
+[  355.561785] sbpipe: registered 2 devices (major=510, minors=0..1, capacity=4096, fault=3)
+[  356.268029] sbpipe: unregistered 2 devices and cleaned up

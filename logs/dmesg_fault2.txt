@@ -1,0 +1,713 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x411fd070]
+[    0.000000] Linux version 7.0.14 (adminsixpham@DESKTOP-KHH31KJ) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Thu Dec 17 22:37:06 +07 2026
+[    0.000000] KASLR enabled
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] efi: UEFI not found.
+[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+[    0.000000] NUMA: Faking a node at [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000] NODE_DATA(0) allocated [mem 0xbfc156c0-0xbfc182ff]
+[    0.000000] cma: Reserved 32 MiB at 0x00000000bdc00000
+[    0.000000] KernelAddressSanitizer initialized (generic)
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x00000000bfffffff]
+[    0.000000] percpu: Embedded 36 pages/cpu s106512 r8192 d32752 u147456
+[    0.000000] pcpu-alloc: s106512 r8192 d32752 u147456 alloc=36*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: Spectre-v2
+[    0.000000] CPU features: detected: Spectre-v3a
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] CPU features: detected: Spectre-BHB
+[    0.000000] CPU features: kernel page table isolation forced ON by KASLR
+[    0.000000] CPU features: detected: Kernel page table isolation (KPTI)
+[    0.000000] CPU features: detected: ARM erratum 1742098
+[    0.000000] CPU features: detected: ARM erratum 832075
+[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyAMA0 rdinit=/init sbtest=fault2 stress=60
+[    0.000000] Unknown kernel command line parameters "sbtest=fault2 stress=60", will be passed to user space.
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 2MB
+[    0.000000] software IO TLB: area num 4.
+[    0.000000] software IO TLB: mapped [mem 0x00000000aa500000-0x00000000aa700000] (2MB)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 524288
+[    0.000000] Policy zone: DMA
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] stackdepot: allocating hash table via alloc_large_system_hash
+[    0.000000] stackdepot hash table entries: 1048576 (order: 12, 16777216 bytes, linear)
+[    0.000000] stackdepot: allocating space for 8192 stack pools via memblock
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.000000] Running RCU self tests
+[    0.000000] Running RCU synchronous self tests
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU lockdep checking is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=4.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.000000] Running RCU synchronous self tests
+[    0.000000] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer running at 62.50MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[    0.000060] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.030365] Console: colour dummy device 80x25
+[    0.032914] Lock dependency validator: Copyright (c) 2006 Red Hat, Inc., Ingo Molnar
+[    0.032984] ... MAX_LOCKDEP_SUBCLASSES:  8
+[    0.033008] ... MAX_LOCK_DEPTH:          48
+[    0.033026] ... MAX_LOCKDEP_KEYS:        8192
+[    0.033041] ... CLASSHASH_SIZE:          4096
+[    0.033055] ... MAX_LOCKDEP_ENTRIES:     32768
+[    0.033068] ... MAX_LOCKDEP_CHAINS:      65536
+[    0.033082] ... CHAINHASH_SIZE:          32768
+[    0.033095]  memory used by lock dependency info: 6429 kB
+[    0.033110]  memory used for stack traces: 4224 kB
+[    0.033123]  per task-struct memory footprint: 1920 bytes
+[    0.038824] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[    0.039060] pid_max: default: 32768 minimum: 301
+[    0.053884] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.053988] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.076339] VFS: Finished mounting rootfs on nullfs
+[    0.101657] Running RCU synchronous self tests
+[    0.101866] Running RCU synchronous self tests
+[    0.141674] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.192866] rcu: Hierarchical SRCU implementation.
+[    0.192939] rcu: 	Max phase no-delay instances is 1000.
+[    0.198782] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.209388] EFI services will not be available.
+[    0.215177] smp: Bringing up secondary CPUs ...
+[    0.236277] Detected PIPT I-cache on CPU1
+[    0.239239] CPU1: Booted secondary processor 0x0000000001 [0x411fd070]
+[    0.265882] Detected PIPT I-cache on CPU2
+[    0.266428] CPU2: Booted secondary processor 0x0000000002 [0x411fd070]
+[    0.280630] Detected PIPT I-cache on CPU3
+[    0.281157] CPU3: Booted secondary processor 0x0000000003 [0x411fd070]
+[    0.284151] smp: Brought up 1 node, 4 CPUs
+[    0.284230] SMP: Total of 4 processors activated.
+[    0.284292] CPU: All CPU(s) started at EL1
+[    0.284750] CPU features: detected: 32-bit EL0 Support
+[    0.284779] CPU features: detected: 32-bit EL1 Support
+[    0.284885] CPU features: detected: CRC32 instructions
+[    0.285233] CPU features: detected: PMUv3
+[    0.333430] alternatives: applying system-wide alternatives
+[    0.415550] Memory: 1586052K/2097152K available (56192K kernel code, 29838K rwdata, 28340K rodata, 4928K init, 11883K bss, 471604K reserved, 32768K cma-reserved)
+[    0.490639] devtmpfs: initialized
+[    0.716795] Running RCU synchronous self tests
+[    0.720208] Running RCU synchronous self tests
+[    0.727309] Running RCU Tasks wait API self tests
+[    0.733664] Running RCU Tasks Trace wait API self tests
+[    0.746075] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.748760] posixtimers hash table entries: 2048 (order: 6, 147456 bytes, linear)
+[    0.751773] futex hash table entries: 1024 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+[    0.758508] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.758627] 0 pages in range for non-PLT usage
+[    0.758718] 491440 pages in range for PLT usage
+[    0.767995] Callback from call_rcu_tasks_trace() invoked.
+[    0.825353] DMI not present or invalid.
+[    0.856011] Callback from call_rcu_tasks() invoked.
+[    0.904599] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.959098] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.960486] audit: initializing netlink subsys (disabled)
+[    0.968092] audit: type=2000 audit(0.808:1): state=initialized audit_enabled=0 res=1
+[    1.010760] thermal_sys: Registered thermal governor 'step_wise'
+[    1.011482] thermal_sys: Registered thermal governor 'power_allocator'
+[    1.013360] cpuidle: using governor menu
+[    1.019280] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    1.021906] ASID allocator initialised with 32768 entries
+[    1.093701] Serial: AMBA PL011 UART driver
+[    1.360183] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    1.368108] printk: console [ttyAMA0] enabled
+[    3.419507] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    3.420760] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    3.422538] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    3.444503] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    3.444574] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    3.444594] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    3.444616] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    3.445313] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    5.454637] ACPI: Interpreter disabled.
+[    6.860864] iommu: Default domain type: Translated
+[    6.907768] iommu: DMA domain TLB invalidation policy: strict mode
+[    7.351065] SCSI subsystem initialized
+[    7.648907] libata version 3.00 loaded.
+[    7.857273] usbcore: registered new interface driver usbfs
+[    7.933682] usbcore: registered new interface driver hub
+[    7.962269] usbcore: registered new device driver usb
+[    8.180757] pps_core: LinuxPPS API ver. 1 registered
+[    8.187192] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    8.278246] PTP clock support registered
+[    8.544785] EDAC MC: Ver: 3.0.0
+[    8.877538] scmi_core: SCMI protocol bus registered
+[    9.382339] FPGA manager framework
+[    9.758767] vgaarb: loaded
+[    9.805326] clocksource: Switched to clocksource arch_sys_counter
+[    9.847698] hrtimer: interrupt took 31961792 ns
+[    9.931978] VFS: Disk quotas dquot_6.6.0
+[    9.935325] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[   10.065067] pnp: PnP ACPI: disabled
+[   10.319036] NET: Registered PF_INET protocol family
+[   10.377404] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[   10.471933] tcp_listen_portaddr_hash hash table entries: 1024 (order: 5, 73728 bytes, linear)
+[   10.476369] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[   10.561332] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[   10.568724] TCP bind hash table entries: 16384 (order: 10, 2359296 bytes, linear)
+[   10.578269] TCP: Hash tables configured (established 16384 bind 16384)
+[   10.592205] UDP hash table entries: 1024 (order: 6, 262144 bytes, linear)
+[   10.594776] UDP-Lite hash table entries: 1024 (order: 6, 262144 bytes, linear)
+[   10.605189] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[   11.045167] RPC: Registered named UNIX socket transport module.
+[   11.045440] RPC: Registered udp transport module.
+[   11.045540] RPC: Registered tcp transport module.
+[   11.045731] RPC: Registered tcp-with-tls transport module.
+[   11.045784] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[   11.054093] PCI: CLS 0 bytes, default 64
+[   11.216135] Unpacking initramfs...
+[   11.375440] kvm [1]: HYP mode not available
+[   11.443983] Initialise system trusted keyrings
+[   11.499179] workingset: timestamp_bits=42 max_order=19 bucket_order=0
+[   11.581160] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[   11.654451] NFS: Registering the id_resolver key type
+[   11.657250] Key type id_resolver registered
+[   11.705694] Key type id_legacy registered
+[   11.713475] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[   11.716509] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[   11.916284] 9p: Installing v9fs 9p2000 file system support
+[   11.970811] Freeing initrd memory: 1004K
+[   12.078997] Key type asymmetric registered
+[   12.088117] Asymmetric key parser 'x509' registered
+[   12.162249] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 244)
+[   12.163763] io scheduler mq-deadline registered
+[   12.170991] io scheduler kyber registered
+[   12.179448] io scheduler bfq registered
+[   12.522337] pl061_gpio 9030000.pl061: PL061 GPIO chip registered
+[   12.614399] ledtrig-cpu: registered to indicate activity on CPUs
+[   12.695163] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[   12.707188] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[   12.709674] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[   12.710661] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[   12.712522] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[   13.113795] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[   13.122572] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[   13.124282] pci_bus 0000:00: root bus resource [bus 00-ff]
+[   13.125960] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[   13.126766] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[   13.127641] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[   13.313964] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[   13.608866] pci 0000:00:01.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[   13.614067] pci 0000:00:01.0: BAR 0 [io  0x0000-0x001f]
+[   13.670439] pci 0000:00:01.0: BAR 1 [mem 0x00000000-0x00000fff]
+[   13.687940] pci 0000:00:01.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[   13.690427] pci 0000:00:01.0: ROM [mem 0x00000000-0x0007ffff pref]
+[   13.931279] pci 0000:00:02.0: [1af4:1009] type 00 class 0x000200 conventional PCI endpoint
+[   13.932870] pci 0000:00:02.0: BAR 0 [io  0x0000-0x001f]
+[   14.013476] pci 0000:00:02.0: BAR 1 [mem 0x00000000-0x00000fff]
+[   14.013652] pci 0000:00:02.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[   14.185320] pci 0000:00:01.0: ROM [mem 0x10000000-0x1007ffff pref]: assigned
+[   14.186947] pci 0000:00:01.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]: assigned
+[   14.251286] pci 0000:00:02.0: BAR 4 [mem 0x8000004000-0x8000007fff 64bit pref]: assigned
+[   14.251578] pci 0000:00:01.0: BAR 1 [mem 0x10080000-0x10080fff]: assigned
+[   14.254852] pci 0000:00:02.0: BAR 1 [mem 0x10081000-0x10081fff]: assigned
+[   14.257857] pci 0000:00:01.0: BAR 0 [io  0x1000-0x101f]: assigned
+[   14.262393] pci 0000:00:02.0: BAR 0 [io  0x1020-0x103f]: assigned
+[   14.268323] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[   14.271512] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+[   14.272171] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+[   15.231354] virtio-pci 0000:00:01.0: enabling device (0000 -> 0003)
+[   15.317092] virtio-pci 0000:00:02.0: enabling device (0000 -> 0003)
+[   15.543018] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[   15.675463] msm_serial: driver initialized
+[   15.723392] SuperH (H)SCI(F) driver initialized
+[   15.759787] STM32 USART driver initialized
+[   16.020044] loop: module loaded
+[   16.071801] megasas: 07.734.00.00-rc1
+[   16.159491] physmap-flash 0.flash: physmap platform flash device: [mem 0x00000000-0x03ffffff]
+[   16.246405] 0.flash: Found 2 x16 devices at 0x0 in 32-bit bank. Manufacturer ID 0x000000 Chip ID 0x000000
+[   16.249099] Intel/Sharp Extended Query Table at 0x0031
+[   16.268234] Using buffer write method
+[   16.274238] erase region 0: offset=0x0,size=0x40000,blocks=256
+[   16.292284] physmap-flash 0.flash: physmap platform flash device: [mem 0x04000000-0x07ffffff]
+[   16.340852] 0.flash: Found 2 x16 devices at 0x0 in 32-bit bank. Manufacturer ID 0x000000 Chip ID 0x000000
+[   16.426389] Intel/Sharp Extended Query Table at 0x0031
+[   16.427174] Using buffer write method
+[   16.427302] erase region 0: offset=0x0,size=0x40000,blocks=256
+[   16.427569] Concatenating MTD devices:
+[   16.427632] (0): "0.flash"
+[   16.443232] (1): "0.flash"
+[   16.443439] into device "0.flash"
+[   17.027939] tun: Universal TUN/TAP device driver, 1.6
+[   17.167398] thunder_xcv, ver 1.0
+[   17.202311] thunder_bgx, ver 1.0
+[   17.209570] nicpf, ver 1.0
+[   17.280945] e1000: Intel(R) PRO/1000 Network Driver
+[   17.281192] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[   17.330165] e1000e: Intel(R) PRO/1000 Network Driver
+[   17.331063] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[   17.337670] igb: Intel(R) Gigabit Ethernet Network Driver
+[   17.343036] igb: Copyright (c) 2007-2014 Intel Corporation.
+[   17.348155] igbvf: Intel(R) Gigabit Virtual Function Network Driver
+[   17.348920] igbvf: Copyright (c) 2009 - 2012 Intel Corporation.
+[   17.547770] sky2: driver version 1.30
+[   17.783547] VFIO - User Level meta-driver version: 0.3
+[   17.881140] usbcore: registered new interface driver usb-storage
+[   18.009983] rtc-pl031 9010000.pl031: registered as rtc0
+[   18.081495] rtc-pl031 9010000.pl031: setting system clock to 2026-12-17T15:44:57 UTC (1797522297)
+[   18.200869] i2c_dev: i2c /dev entries driver
+[   18.349755] sdhci: Secure Digital Host Controller Interface driver
+[   18.350028] sdhci: Copyright(c) Pierre Ossman
+[   18.456853] Synopsys Designware Multimedia Card Interface Driver
+[   18.535487] sdhci-pltfm: SDHCI platform and OF driver helper
+[   18.657970] usbcore: registered new interface driver usbhid
+[   18.658377] usbhid: USB HID core driver
+[   18.803362] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
+[   18.906442] watchdog: NMI not fully supported
+[   18.906630] watchdog: Hard watchdog permanently disabled
+[   19.055403] NET: Registered PF_PACKET protocol family
+[   19.115095] 9pnet: Installing 9P2000 support
+[   19.172960] Key type dns_resolver registered
+[   19.574796] registered taskstats version 1
+[   19.627419] Loading compiled-in X.509 certificates
+[   20.112061] Demotion targets for Node 0: null
+[   20.199125] input: gpio-keys as /devices/platform/gpio-keys/input/input0
+[   20.302103] clk: Disabling unused clocks
+[   20.348924] PM: genpd: Disabling unused power domains
+[   20.570004] Freeing unused kernel memory: 4928K
+[   20.635649] Run /init as init process
+[   20.635902]   with arguments:
+[   20.635988]     /init
+[   20.636047]   with environment:
+[   20.674475]     HOME=/
+[   20.674720]     TERM=linux
+[   20.674781]     sbtest=fault2
+[   20.674800]     stress=60
+[   23.046641] sbpipe: loading out-of-tree module taints kernel.
+[   23.089937] sbpipe: registered 2 devices (major=510, minors=0..1, capacity=4096, fault=2)
+[  253.740275] INFO: task sbpipe_test:250 blocked for more than 61 seconds.
+[  253.750136]       Tainted: G           O        7.0.14 #1
+[  253.814330] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  253.815288] task:sbpipe_test     state:D stack:0     pid:250   tgid:250   ppid:81     task_flags:0x400000 flags:0x00000000
+[  253.819580] Call trace:
+[  253.821253]  __switch_to+0x1ec/0x520 (T)
+[  253.822031]  __schedule+0xd64/0x38ec
+[  253.827659]  schedule+0x118/0x454
+[  253.832108]  schedule_preempt_disabled+0x74/0x140
+[  253.833904]  __mutex_lock+0x8b4/0x1170
+[  253.868417]  mutex_lock_nested+0x24/0x30
+[  253.868520]  sbpipe_release+0x3c/0x1c0 [sbpipe]
+[  253.868590]  __fput+0x2c8/0x910
+[  253.868636]  fput_close_sync+0xe0/0x280
+[  253.869665]  __arm64_sys_close+0x6c/0xbc
+[  253.872114]  invoke_syscall.constprop.0+0x5c/0x280
+[  253.943954]  el0_svc_common.constprop.0+0xa0/0x240
+[  253.944155]  do_el0_svc+0x3c/0x60
+[  253.944555]  el0_svc+0x48/0x260
+[  253.944624]  el0t_64_sync_handler+0xa0/0xe4
+[  253.944661]  el0t_64_sync+0x198/0x19c
+[  253.945574] INFO: task sbpipe_test:250 is blocked on a mutex likely owned by task sbpipe_test:252.
+[  253.945790] task:sbpipe_test     state:S stack:0     pid:252   tgid:250   ppid:81     task_flags:0x400040 flags:0x00000000
+[  253.945974] Call trace:
+[  253.945998]  __switch_to+0x1ec/0x520 (T)
+[  253.948722]  __schedule+0xd64/0x38ec
+[  254.047256]  schedule+0x118/0x454
+[  254.047413]  sbpipe_write+0x1a4/0x640 [sbpipe]
+[  254.047492]  vfs_write+0x1d4/0xc74
+[  254.047537]  ksys_write+0x17c/0x1cc
+[  254.047568]  __arm64_sys_write+0x68/0xb4
+[  254.047599]  invoke_syscall.constprop.0+0x5c/0x280
+[  254.047636]  el0_svc_common.constprop.0+0xa0/0x240
+[  254.047677]  do_el0_svc+0x3c/0x60
+[  254.047815]  el0_svc+0x48/0x260
+[  254.047886]  el0t_64_sync_handler+0xa0/0xe4
+[  254.047920]  el0t_64_sync+0x198/0x19c
+[  254.048543] 
+[  254.048543] Showing all locks held in the system:
+[  254.048892] 1 lock held by khungtaskd/41:
+[  254.049020]  #0: ffffa7872b6ae920 (rcu_read_lock){....}-{1:3}, at: debug_show_all_locks+0x30/0x198
+[  254.050129] 1 lock held by sbpipe_test/250:
+[  254.050260]  #0: ffffa786f3acd120 (&dev->lock#2){+.+.}-{4:4}, at: sbpipe_release+0x3c/0x1c0 [sbpipe]
+[  254.050767] 1 lock held by sbpipe_test/252:
+[  254.050833]  #0: ffffa786f3acd120 (&dev->lock#2){+.+.}-{4:4}, at: sbpipe_write+0xc8/0x640 [sbpipe]
+[  254.051287] 
+[  254.051364] =============================================
+[  254.051364] 
+[  376.620477] INFO: task sbpipe_test:264 blocked for more than 61 seconds.
+[  376.622330]       Tainted: G           O        7.0.14 #1
+[  376.622549] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  376.622948] task:sbpipe_test     state:D stack:0     pid:264   tgid:264   ppid:81     task_flags:0x400000 flags:0x00000000
+[  376.654292] Call trace:
+[  376.719208]  __switch_to+0x1ec/0x520 (T)
+[  376.733152]  __schedule+0xd64/0x38ec
+[  376.787793]  schedule+0x118/0x454
+[  376.787943]  schedule_preempt_disabled+0x74/0x140
+[  376.788009]  __mutex_lock+0x8b4/0x1170
+[  376.788857]  mutex_lock_nested+0x24/0x30
+[  376.789025]  sbpipe_release+0x3c/0x1c0 [sbpipe]
+[  376.789155]  __fput+0x2c8/0x910
+[  376.789236]  fput_close_sync+0xe0/0x280
+[  376.789297]  __arm64_sys_close+0x6c/0xbc
+[  376.789355]  invoke_syscall.constprop.0+0x5c/0x280
+[  376.789423]  el0_svc_common.constprop.0+0xa0/0x240
+[  376.790663]  do_el0_svc+0x3c/0x60
+[  376.791715]  el0_svc+0x48/0x260
+[  376.799512]  el0t_64_sync_handler+0xa0/0xe4
+[  376.881825]  el0t_64_sync+0x198/0x19c
+[  376.882218] INFO: task sbpipe_test:264 is blocked on a mutex likely owned by task sbpipe_test:266.
+[  376.882363] task:sbpipe_test     state:S stack:0     pid:266   tgid:264   ppid:81     task_flags:0x400040 flags:0x00000000
+[  376.882553] Call trace:
+[  376.882610]  __switch_to+0x1ec/0x520 (T)
+[  376.885844]  __schedule+0xd64/0x38ec
+[  376.888831]  schedule+0x118/0x454
+[  376.994231]  sbpipe_write+0x1a4/0x640 [sbpipe]
+[  376.994434]  vfs_write+0x1d4/0xc74
+[  376.994597]  ksys_write+0x17c/0x1cc
+[  376.994677]  __arm64_sys_write+0x68/0xb4
+[  376.994739]  invoke_syscall.constprop.0+0x5c/0x280
+[  376.994781]  el0_svc_common.constprop.0+0xa0/0x240
+[  376.994814]  do_el0_svc+0x3c/0x60
+[  376.994974]  el0_svc+0x48/0x260
+[  376.995108]  el0t_64_sync_handler+0xa0/0xe4
+[  376.995202]  el0t_64_sync+0x198/0x19c
+[  376.995303] INFO: task sbpipe_test:267 blocked for more than 61 seconds.
+[  376.995423]       Tainted: G           O        7.0.14 #1
+[  376.995487] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  376.995530] task:sbpipe_test     state:D stack:0     pid:267   tgid:264   ppid:81     task_flags:0x400040 flags:0x00000000
+[  376.996517] Call trace:
+[  376.997548]  __switch_to+0x1ec/0x520 (T)
+[  377.066382]  __schedule+0xd64/0x38ec
+[  377.077106]  schedule+0x118/0x454
+[  377.077227]  schedule_preempt_disabled+0x74/0x140
+[  377.077299]  __mutex_lock+0x8b4/0x1170
+[  377.078626]  mutex_lock_nested+0x24/0x30
+[  377.078814]  sbpipe_open+0x60/0x148 [sbpipe]
+[  377.079992]  chrdev_open+0x1a0/0x500
+[  377.082438]  do_dentry_open+0x370/0xfc0
+[  377.143723]  vfs_open+0x58/0x3b8
+[  377.145069]  path_openat+0x15b0/0x278c
+[  377.146324]  do_file_open+0x184/0x394
+[  377.250113]  do_sys_openat2+0xd4/0x170
+[  377.250364]  __arm64_sys_openat+0x138/0x1e4
+[  377.251413]  invoke_syscall.constprop.0+0x5c/0x280
+[  377.251740]  el0_svc_common.constprop.0+0xa0/0x240
+[  377.251904]  do_el0_svc+0x3c/0x60
+[  377.252066]  el0_svc+0x48/0x260
+[  377.252230]  el0t_64_sync_handler+0xa0/0xe4
+[  377.253563]  el0t_64_sync+0x198/0x19c
+[  377.254086] INFO: task sbpipe_test:267 is blocked on a mutex likely owned by task sbpipe_test:266.
+[  377.254293] task:sbpipe_test     state:S stack:0     pid:266   tgid:264   ppid:81     task_flags:0x400040 flags:0x00000000
+[  377.255856] Call trace:
+[  377.259718]  __switch_to+0x1ec/0x520 (T)
+[  377.261061]  __schedule+0xd64/0x38ec
+[  377.372903]  schedule+0x118/0x454
+[  377.373188]  sbpipe_write+0x1a4/0x640 [sbpipe]
+[  377.373362]  vfs_write+0x1d4/0xc74
+[  377.373444]  ksys_write+0x17c/0x1cc
+[  377.373505]  __arm64_sys_write+0x68/0xb4
+[  377.373564]  invoke_syscall.constprop.0+0x5c/0x280
+[  377.373999]  el0_svc_common.constprop.0+0xa0/0x240
+[  377.374188]  do_el0_svc+0x3c/0x60
+[  377.374316]  el0_svc+0x48/0x260
+[  377.374394]  el0t_64_sync_handler+0xa0/0xe4
+[  377.374615]  el0t_64_sync+0x198/0x19c
+[  377.374828] INFO: task sbpipe_test:268 blocked for more than 62 seconds.
+[  377.375130]       Tainted: G           O        7.0.14 #1
+[  377.377984] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  377.460244] task:sbpipe_test     state:D stack:0     pid:268   tgid:264   ppid:81     task_flags:0x400040 flags:0x00000000
+[  377.530816] Call trace:
+[  377.638832]  __switch_to+0x1ec/0x520 (T)
+[  377.639033]  __schedule+0xd64/0x38ec
+[  377.639104]  schedule+0x118/0x454
+[  377.639260]  schedule_preempt_disabled+0x74/0x140
+[  377.639409]  __mutex_lock+0x8b4/0x1170
+[  377.639482]  mutex_lock_nested+0x24/0x30
+[  377.639592]  sbpipe_open+0x60/0x148 [sbpipe]
+[  377.639840]  chrdev_open+0x1a0/0x500
+[  377.640020]  do_dentry_open+0x370/0xfc0
+[  377.640848]  vfs_open+0x58/0x3b8
+[  377.641165]  path_openat+0x15b0/0x278c
+[  377.641343]  do_file_open+0x184/0x394
+[  377.641427]  do_sys_openat2+0xd4/0x170
+[  377.641491]  __arm64_sys_openat+0x138/0x1e4
+[  377.641552]  invoke_syscall.constprop.0+0x5c/0x280
+[  377.641695]  el0_svc_common.constprop.0+0xa0/0x240
+[  377.641929]  do_el0_svc+0x3c/0x60
+[  377.642035]  el0_svc+0x48/0x260
+[  377.642202]  el0t_64_sync_handler+0xa0/0xe4
+[  377.642361]  el0t_64_sync+0x198/0x19c
+[  377.642572] INFO: task sbpipe_test:268 is blocked on a mutex likely owned by task sbpipe_test:266.
+[  377.642807] task:sbpipe_test     state:S stack:0     pid:266   tgid:264   ppid:81     task_flags:0x400040 flags:0x00000000
+[  377.643027] Call trace:
+[  377.643066]  __switch_to+0x1ec/0x520 (T)
+[  377.644477]  __schedule+0xd64/0x38ec
+[  377.647121]  schedule+0x118/0x454
+[  377.751141]  sbpipe_write+0x1a4/0x640 [sbpipe]
+[  377.751325]  vfs_write+0x1d4/0xc74
+[  377.751594]  ksys_write+0x17c/0x1cc
+[  377.751787]  __arm64_sys_write+0x68/0xb4
+[  377.751859]  invoke_syscall.constprop.0+0x5c/0x280
+[  377.751941]  el0_svc_common.constprop.0+0xa0/0x240
+[  377.752004]  do_el0_svc+0x3c/0x60
+[  377.752063]  el0_svc+0x48/0x260
+[  377.752189]  el0t_64_sync_handler+0xa0/0xe4
+[  377.752257]  el0t_64_sync+0x198/0x19c
+[  377.752387] INFO: task sbpipe_test:269 blocked for more than 62 seconds.
+[  377.752526]       Tainted: G           O        7.0.14 #1
+[  377.752599] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  377.752637] task:sbpipe_test     state:D stack:0     pid:269   tgid:264   ppid:81     task_flags:0x400040 flags:0x00000000
+[  377.752756] Call trace:
+[  377.752791]  __switch_to+0x1ec/0x520 (T)
+[  377.752871]  __schedule+0xd64/0x38ec
+[  377.752931]  schedule+0x118/0x454
+[  377.753102]  schedule_preempt_disabled+0x74/0x140
+[  377.754463]  __mutex_lock+0x8b4/0x1170
+[  377.755470]  mutex_lock_nested+0x24/0x30
+[  377.764527]  sbpipe_open+0x60/0x148 [sbpipe]
+[  377.773131]  chrdev_open+0x1a0/0x500
+[  377.780198]  do_dentry_open+0x370/0xfc0
+[  377.781328]  vfs_open+0x58/0x3b8
+[  377.796925]  path_openat+0x15b0/0x278c
+[  377.800974]  do_file_open+0x184/0x394
+[  377.804938]  do_sys_openat2+0xd4/0x170
+[  377.999170]  __arm64_sys_openat+0x138/0x1e4
+[  377.999435]  invoke_syscall.constprop.0+0x5c/0x280
+[  377.999533]  el0_svc_common.constprop.0+0xa0/0x240
+[  377.999755]  do_el0_svc+0x3c/0x60
+[  377.999895]  el0_svc+0x48/0x260
+[  378.000017]  el0t_64_sync_handler+0xa0/0xe4
+[  378.001288]  el0t_64_sync+0x198/0x19c
+[  378.001579] INFO: task sbpipe_test:269 is blocked on a mutex likely owned by task sbpipe_test:266.
+[  378.001649] task:sbpipe_test     state:S stack:0     pid:266   tgid:264   ppid:81     task_flags:0x400040 flags:0x00000000
+[  378.004221] Call trace:
+[  378.010388]  __switch_to+0x1ec/0x520 (T)
+[  378.118629]  __schedule+0xd64/0x38ec
+[  378.118803]  schedule+0x118/0x454
+[  378.118873]  sbpipe_write+0x1a4/0x640 [sbpipe]
+[  378.118979]  vfs_write+0x1d4/0xc74
+[  378.121170]  ksys_write+0x17c/0x1cc
+[  378.121402]  __arm64_sys_write+0x68/0xb4
+[  378.121549]  invoke_syscall.constprop.0+0x5c/0x280
+[  378.121639]  el0_svc_common.constprop.0+0xa0/0x240
+[  378.121711]  do_el0_svc+0x3c/0x60
+[  378.122667]  el0_svc+0x48/0x260
+[  378.122894]  el0t_64_sync_handler+0xa0/0xe4
+[  378.122982]  el0t_64_sync+0x198/0x19c
+[  378.123211] INFO: task sbpipe_test:270 blocked for more than 62 seconds.
+[  378.123600]       Tainted: G           O        7.0.14 #1
+[  378.123762] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  378.123857] task:sbpipe_test     state:D stack:0     pid:270   tgid:264   ppid:81     task_flags:0x400040 flags:0x00000000
+[  378.129285] Call trace:
+[  378.215161]  __switch_to+0x1ec/0x520 (T)
+[  378.215331]  __schedule+0xd64/0x38ec
+[  378.215498]  schedule+0x118/0x454
+[  378.215602]  schedule_preempt_disabled+0x74/0x140
+[  378.215673]  __mutex_lock+0x8b4/0x1170
+[  378.217107]  mutex_lock_nested+0x24/0x30
+[  378.217320]  sbpipe_open+0x60/0x148 [sbpipe]
+[  378.221054]  chrdev_open+0x1a0/0x500
+[  378.225685]  do_dentry_open+0x370/0xfc0
+[  378.228062]  vfs_open+0x58/0x3b8
+[  378.229090]  path_openat+0x15b0/0x278c
+[  378.232553]  do_file_open+0x184/0x394
+[  378.236201]  do_sys_openat2+0xd4/0x170
+[  378.237269]  __arm64_sys_openat+0x138/0x1e4
+[  378.238607]  invoke_syscall.constprop.0+0x5c/0x280
+[  378.239731]  el0_svc_common.constprop.0+0xa0/0x240
+[  378.240974]  do_el0_svc+0x3c/0x60
+[  378.243068]  el0_svc+0x48/0x260
+[  378.245216]  el0t_64_sync_handler+0xa0/0xe4
+[  378.249178]  el0t_64_sync+0x198/0x19c
+[  378.252778] INFO: task sbpipe_test:270 is blocked on a mutex likely owned by task sbpipe_test:266.
+[  378.254166] task:sbpipe_test     state:S stack:0     pid:266   tgid:264   ppid:81     task_flags:0x400040 flags:0x00000000
+[  378.261022] Call trace:
+[  378.265507]  __switch_to+0x1ec/0x520 (T)
+[  378.270168]  __schedule+0xd64/0x38ec
+[  378.272500]  schedule+0x118/0x454
+[  378.282042]  sbpipe_write+0x1a4/0x640 [sbpipe]
+[  378.290332]  vfs_write+0x1d4/0xc74
+[  378.291843]  ksys_write+0x17c/0x1cc
+[  378.293122]  __arm64_sys_write+0x68/0xb4
+[  378.390200]  invoke_syscall.constprop.0+0x5c/0x280
+[  378.394918]  el0_svc_common.constprop.0+0xa0/0x240
+[  378.395136]  do_el0_svc+0x3c/0x60
+[  378.395331]  el0_svc+0x48/0x260
+[  378.395483]  el0t_64_sync_handler+0xa0/0xe4
+[  378.395568]  el0t_64_sync+0x198/0x19c
+[  378.395714] INFO: task sbpipe_test:271 blocked for more than 63 seconds.
+[  378.395875]       Tainted: G           O        7.0.14 #1
+[  378.395926] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  378.395995] task:sbpipe_test     state:D stack:0     pid:271   tgid:264   ppid:81     task_flags:0x400040 flags:0x00000000
+[  378.396239] Call trace:
+[  378.396412]  __switch_to+0x1ec/0x520 (T)
+[  378.396542]  __schedule+0xd64/0x38ec
+[  378.396605]  schedule+0x118/0x454
+[  378.396660]  schedule_preempt_disabled+0x74/0x140
+[  378.396719]  __mutex_lock+0x8b4/0x1170
+[  378.396776]  mutex_lock_nested+0x24/0x30
+[  378.396833]  sbpipe_open+0x60/0x148 [sbpipe]
+[  378.396930]  chrdev_open+0x1a0/0x500
+[  378.396999]  do_dentry_open+0x370/0xfc0
+[  378.397061]  vfs_open+0x58/0x3b8
+[  378.397117]  path_openat+0x15b0/0x278c
+[  378.397177]  do_file_open+0x184/0x394
+[  378.397238]  do_sys_openat2+0xd4/0x170
+[  378.397295]  __arm64_sys_openat+0x138/0x1e4
+[  378.398671]  invoke_syscall.constprop.0+0x5c/0x280
+[  378.399644]  el0_svc_common.constprop.0+0xa0/0x240
+[  378.400684]  do_el0_svc+0x3c/0x60
+[  378.401921]  el0_svc+0x48/0x260
+[  378.404125]  el0t_64_sync_handler+0xa0/0xe4
+[  378.407134]  el0t_64_sync+0x198/0x19c
+[  378.408050] INFO: task sbpipe_test:271 is blocked on a mutex likely owned by task sbpipe_test:266.
+[  378.408951] task:sbpipe_test     state:S stack:0     pid:266   tgid:264   ppid:81     task_flags:0x400040 flags:0x00000000
+[  378.413196] Call trace:
+[  378.416272]  __switch_to+0x1ec/0x520 (T)
+[  378.418687]  __schedule+0xd64/0x38ec
+[  378.421516]  schedule+0x118/0x454
+[  378.423578]  sbpipe_write+0x1a4/0x640 [sbpipe]
+[  378.460487]  vfs_write+0x1d4/0xc74
+[  378.462997]  ksys_write+0x17c/0x1cc
+[  378.463117]  __arm64_sys_write+0x68/0xb4
+[  378.471126]  invoke_syscall.constprop.0+0x5c/0x280
+[  378.472910]  el0_svc_common.constprop.0+0xa0/0x240
+[  378.478041]  do_el0_svc+0x3c/0x60
+[  378.496745]  el0_svc+0x48/0x260
+[  378.496888]  el0t_64_sync_handler+0xa0/0xe4
+[  378.496947]  el0t_64_sync+0x198/0x19c
+[  378.497032] INFO: task sbpipe_test:272 blocked for more than 63 seconds.
+[  378.497162]       Tainted: G           O        7.0.14 #1
+[  378.497206] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  378.497236] task:sbpipe_test     state:D stack:0     pid:272   tgid:264   ppid:81     task_flags:0x400040 flags:0x00000000
+[  378.498486] Call trace:
+[  378.502454]  __switch_to+0x1ec/0x520 (T)
+[  378.567681]  __schedule+0xd64/0x38ec
+[  378.567826]  schedule+0x118/0x454
+[  378.567860]  schedule_preempt_disabled+0x74/0x140
+[  378.567892]  __mutex_lock+0x8b4/0x1170
+[  378.567921]  mutex_lock_nested+0x24/0x30
+[  378.567950]  sbpipe_open+0x60/0x148 [sbpipe]
+[  378.568001]  chrdev_open+0x1a0/0x500
+[  378.568036]  do_dentry_open+0x370/0xfc0
+[  378.568067]  vfs_open+0x58/0x3b8
+[  378.568529]  path_openat+0x15b0/0x278c
+[  378.568604]  do_file_open+0x184/0x394
+[  378.568640]  do_sys_openat2+0xd4/0x170
+[  378.568669]  __arm64_sys_openat+0x138/0x1e4
+[  378.572586]  invoke_syscall.constprop.0+0x5c/0x280
+[  378.635603]  el0_svc_common.constprop.0+0xa0/0x240
+[  378.638865]  do_el0_svc+0x3c/0x60
+[  378.732340]  el0_svc+0x48/0x260
+[  378.732592]  el0t_64_sync_handler+0xa0/0xe4
+[  378.732945]  el0t_64_sync+0x198/0x19c
+[  378.733213] INFO: task sbpipe_test:272 is blocked on a mutex likely owned by task sbpipe_test:266.
+[  378.733329] task:sbpipe_test     state:S stack:0     pid:266   tgid:264   ppid:81     task_flags:0x400040 flags:0x00000000
+[  378.733716] Call trace:
+[  378.733899]  __switch_to+0x1ec/0x520 (T)
+[  378.734304]  __schedule+0xd64/0x38ec
+[  378.736330]  schedule+0x118/0x454
+[  378.740277]  sbpipe_write+0x1a4/0x640 [sbpipe]
+[  378.742096]  vfs_write+0x1d4/0xc74
+[  378.748423]  ksys_write+0x17c/0x1cc
+[  378.748594]  __arm64_sys_write+0x68/0xb4
+[  378.751819]  invoke_syscall.constprop.0+0x5c/0x280
+[  378.753280]  el0_svc_common.constprop.0+0xa0/0x240
+[  378.754222]  do_el0_svc+0x3c/0x60
+[  378.834870]  el0_svc+0x48/0x260
+[  378.835038]  el0t_64_sync_handler+0xa0/0xe4
+[  378.835112]  el0t_64_sync+0x198/0x19c
+[  378.835251] INFO: task sbpipe_test:273 blocked for more than 63 seconds.
+[  378.835318]       Tainted: G           O        7.0.14 #1
+[  378.835363] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[  378.835503] task:sbpipe_test     state:D stack:0     pid:273   tgid:264   ppid:81     task_flags:0x400040 flags:0x00000000
+[  378.835693] Call trace:
+[  378.835732]  __switch_to+0x1ec/0x520 (T)
+[  378.835857]  __schedule+0xd64/0x38ec
+[  378.835925]  schedule+0x118/0x454
+[  378.835985]  schedule_preempt_disabled+0x74/0x140
+[  378.836045]  __mutex_lock+0x8b4/0x1170
+[  378.836105]  mutex_lock_nested+0x24/0x30
+[  378.838725]  sbpipe_open+0x60/0x148 [sbpipe]
+[  378.846323]  chrdev_open+0x1a0/0x500
+[  378.847839]  do_dentry_open+0x370/0xfc0
+[  378.850273]  vfs_open+0x58/0x3b8
+[  378.851596]  path_openat+0x15b0/0x278c
+[  378.855110]  do_file_open+0x184/0x394
+[  378.863077]  do_sys_openat2+0xd4/0x170
+[  378.864543]  __arm64_sys_openat+0x138/0x1e4
+[  378.866224]  invoke_syscall.constprop.0+0x5c/0x280
+[  378.868554]  el0_svc_common.constprop.0+0xa0/0x240
+[  378.872123]  do_el0_svc+0x3c/0x60
+[  378.872311]  el0_svc+0x48/0x260
+[  378.873460]  el0t_64_sync_handler+0xa0/0xe4
+[  378.876930]  el0t_64_sync+0x198/0x19c
+[  378.878458] INFO: task sbpipe_test:273 is blocked on a mutex likely owned by task sbpipe_test:266.
+[  378.878613] task:sbpipe_test     state:S stack:0     pid:266   tgid:264   ppid:81     task_flags:0x400040 flags:0x00000000
+[  378.882294] Call trace:
+[  378.882430]  __switch_to+0x1ec/0x520 (T)
+[  378.882535]  __schedule+0xd64/0x38ec
+[  378.884759]  schedule+0x118/0x454
+[  378.887176]  sbpipe_write+0x1a4/0x640 [sbpipe]
+[  378.922101]  vfs_write+0x1d4/0xc74
+[  378.922196]  ksys_write+0x17c/0x1cc
+[  378.922231]  __arm64_sys_write+0x68/0xb4
+[  378.922261]  invoke_syscall.constprop.0+0x5c/0x280
+[  378.922294]  el0_svc_common.constprop.0+0xa0/0x240
+[  378.923342]  do_el0_svc+0x3c/0x60
+[  378.926579]  el0_svc+0x48/0x260
+[  378.985328]  el0t_64_sync_handler+0xa0/0xe4
+[  378.986509]  el0t_64_sync+0x198/0x19c
+[  378.986693] 
+[  378.986693] Showing all locks held in the system:
+[  378.986866] 1 lock held by ksoftirqd/2/27:
+[  378.986933]  #0: ffff00006cb36420 (&rq->__lock){-.-.}-{2:2}, at: __schedule+0x304/0x38ec
+[  378.998784] 2 locks held by pr/ttyAMA-1/40:
+[  379.000058] 1 lock held by khungtaskd/41:
+[  379.002477]  #0: ffffa7872b6ae920 (rcu_read_lock){....}-{1:3}, at: debug_show_all_locks+0x30/0x198
+[  379.017246] 2 locks held by kworker/u16:2/47:
+[  379.018425] 4 locks held by tee/80:
+[  379.029794] 1 lock held by sbpipe_test/264:
+[  379.092301]  #0: ffffa786f3acd120 (&dev->lock#2){+.+.}-{4:4}, at: sbpipe_release+0x3c/0x1c0 [sbpipe]
+[  379.094188] 2 locks held by sbpipe_test/265:
+[  379.095703] 1 lock held by sbpipe_test/266:
+[  379.097415]  #0: ffffa786f3acd120 (&dev->lock#2){+.+.}-{4:4}, at: sbpipe_write+0xc8/0x640 [sbpipe]
+[  379.299181] 1 lock held by sbpipe_test/267:
+[  379.299239]  #0: ffffa786f3acd120 (&dev->lock#2){+.+.}-{4:4}, at: sbpipe_open+0x60/0x148 [sbpipe]
+[  379.299717] 1 lock held by sbpipe_test/268:
+[  379.299766]  #0: ffffa786f3acd120 (&dev->lock#2){+.+.}-{4:4}, at: sbpipe_open+0x60/0x148 [sbpipe]
+[  379.299988] 1 lock held by sbpipe_test/269:
+[  379.300102]  #0: ffffa786f3acd120 (&dev->lock#2){+.+.}-{4:4}, at: sbpipe_open+0x60/0x148 [sbpipe]
+[  379.300799] 1 lock held by sbpipe_test/270:
+[  379.300936]  #0: ffffa786f3acd120 (&dev->lock#2){+.+.}-{4:4}, at: sbpipe_open+0x60/0x148 [sbpipe]
+[  379.301150] 1 lock held by sbpipe_test/271:
+[  379.301185]  #0: ffffa786f3acd120 (&dev->lock#2){+.+.}-{4:4}, at: sbpipe_open+0x60/0x148 [sbpipe]
+[  379.301363] 1 lock held by sbpipe_test/272:
+[  379.301396]  #0: ffffa786f3acd120 (&dev->lock#2){+.+.}-{4:4}, at: sbpipe_open+0x60/0x148 [sbpipe]
+[  379.303000] 1 lock held by sbpipe_test/273:
+[  379.304242]  #0: ffffa786f3acd120 (&dev->lock#2){+.+.}-{4:4}, at: sbpipe_open+0x60/0x148 [sbpipe]
+[  379.327634] 
+[  379.332884] =============================================
+[  379.332884] 
+[  387.885793] sbpipe: unregistered 2 devices and cleaned up
+[  388.133605] sbpipe: registered 2 devices (major=510, minors=0..1, capacity=128, fault=2)
+[  388.629572] sbpipe: unregistered 2 devices and cleaned up
+[  388.811642] sbpipe: capacity=10 ngoai khoang [64, 1048576]
+[  389.045090] sbpipe: capacity=10 ngoai khoang [64, 1048576]
+[  389.506977] sbpipe: registered 2 devices (major=510, minors=0..1, capacity=4096, fault=2)
+[  390.043383] sbpipe: unregistered 2 devices and cleaned up
